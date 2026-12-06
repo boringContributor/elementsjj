@@ -1,0 +1,21 @@
+---
+// Öffentlicher Kurzlink für das freiwillige Kündigungsfeedback.
+const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfWvSHdV6HFqbk1A6xw85SSnOT8UdlzsJE5SJdakqtPlnymfg/viewform';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0;url=${formUrl}`} />
+    <title>Kündigungsfeedback | Elements Jiu-Jitsu</title>
+    <script is:inline>
+      window.location.replace('https://docs.google.com/forms/d/e/1FAIpQLSfWvSHdV6HFqbk1A6xw85SSnOT8UdlzsJE5SJdakqtPlnymfg/viewform');
+    </script>
+  </head>
+  <body>
+    <p>Sie werden zur freiwilligen Kündigungsumfrage von Elements Jiu-Jitsu weitergeleitet.</p>
+    <p><a href={formUrl}>Falls die Weiterleitung nicht funktioniert, öffnen Sie hier die Umfrage.</a></p>
+  </body>
+</html>
