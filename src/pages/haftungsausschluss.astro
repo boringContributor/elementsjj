@@ -1,115 +1,185 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { choices, terms } from '../data/waiver';
 ---
-
-<BaseLayout
-  title="Haftungsausschluss — Elements Jiu Jitsu Regensburg"
-  description="Haftungsausschluss und Teilnahmeerklärung für Elements Jiu Jitsu Regensburg."
-  breadcrumbs={[
-    { name: 'Home', href: '/' },
-    { name: 'Haftungsausschluss', href: '/haftungsausschluss' },
-  ]}
-  noindex
-  hideStickyCta
->
-  <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-    <div class="mx-auto max-w-3xl text-center">
-      <p class="font-display text-sm font-semibold tracking-[0.2em] text-primary uppercase">
-        Teilnahmeerklärung
-      </p>
-      <h1 class="font-display mt-2 text-4xl font-bold uppercase sm:text-5xl">
-        Haftungs<span class="text-primary">ausschluss</span>
-      </h1>
-      <p class="mt-4 text-lg text-muted-foreground">
-        Bitte fülle das folgende Formular vollständig aus, bevor du am Training teilnimmst.
-      </p>
-    </div>
-
-    <div class="mt-10 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xl sm:p-6">
-      <div
-        id="form123-consent-placeholder"
-        class="flex min-h-[420px] flex-col items-center justify-center gap-4 px-6 py-12 text-center"
-        data-form123-src="https://form.123formbuilder.com/embed/6388127.js"
-      >
-        <div class="max-w-xl space-y-3">
-          <p class="font-display text-xl font-semibold tracking-wide uppercase">Externes Haftungsformular laden</p>
-          <p class="text-sm leading-relaxed text-muted-foreground">
-            Für den Haftungsausschluss nutzen wir ein Formular von 123FormBuilder. Beim Laden können
-            personenbezogene Daten wie deine IP-Adresse an 123FormBuilder übertragen und dort
-            Cookies oder ähnliche Technologien eingesetzt werden.
-          </p>
-        </div>
-        <button
-          id="form123-consent-button"
-          type="button"
-          class="gradient-neon rounded-md px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-smooth hover:brightness-110"
-        >
-          123FormBuilder-Formular laden
-        </button>
-        <a href="/datenschutz" class="text-sm font-medium text-primary underline-offset-4 hover:underline">
-          Hinweise zum Datenschutz
-        </a>
-      </div>
+<BaseLayout title="Teilnahmebedingungen — Elements Jiu Jitsu" description="Teilnahmebedingungen und Haftungshinweise" noindex hideStickyCta>
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div id="waiver" lang="de">
+      <div class="toprow"><p class="eyebrow">ELEMENTS JIU JITSU</p><div class="lang-switch" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+      <h1 class="font-display text-4xl font-bold uppercase sm:text-5xl" data-de="Teilnahmebedingungen und Haftungshinweise" data-en="Participation terms and liability notices">Teilnahmebedingungen und Haftungshinweise</h1>
+      <p class="intro" data-de="Bitte fülle das Formular vor dem Training aus." data-en="Please complete this form before training.">Bitte fülle das Formular vor dem Training aus.</p>
+      <div class="demo" data-de="Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert." data-en="Preview – use test data only. No data will be transmitted or stored.">Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert.</div>
+      <noscript><p class="demo">Diese Vorschau benötigt JavaScript. / This preview requires JavaScript.</p></noscript>
+      <form id="waiver-form" method="dialog" autocomplete="off" novalidate>
+        <fieldset id="preview-fields" disabled>
+        <section class="panel"><h2><span>01</span> <b data-de="Training" data-en="Training">Training</b></h2>
+          <div class="grid2">
+          {(['location','sport'] as const).map(key => <label><span data-de={key==='location'?'Schulort':'Sportart'} data-en={key==='location'?'Location':'Sport'}>{key==='location'?'Schulort':'Sportart'}</span> *
+            <select name={key} required><option value="" data-de="Bitte wählen" data-en="Please select">Bitte wählen</option>{choices[key].map(([value,de,en]) => <option value={value} data-de={de} data-en={en}>{de}</option>)}</select></label>)}
+          </div>
+        </section>
+        <section class="panel"><h2><span>02</span> <b data-de="Teilnehmerdaten" data-en="Participant details">Teilnehmerdaten</b></h2>
+          <div class="grid2">
+          <label><span data-de="Vorname" data-en="First name">Vorname</span> *<input name="firstName" required maxlength="80" autocomplete="given-name"/></label>
+          <label><span data-de="Nachname" data-en="Last name">Nachname</span> *<input name="lastName" required maxlength="80" autocomplete="family-name"/></label>
+          <label><span data-de="Geburtsdatum" data-en="Date of birth">Geburtsdatum</span> *<input name="birthDate" type="date" required min="1900-01-01" autocomplete="bday"/></label>
+          <label><span data-de="E-Mail" data-en="Email">E-Mail</span> *<input name="email" type="email" required maxlength="254" autocomplete="email"/></label>
+          </div>
+          <div id="guardian" hidden><div class="subheading" data-de="Gesetzlich vertretungsberechtigte Person (unter 18 Jahren)" data-en="Legal representative (under 18)">Gesetzlich vertretungsberechtigte Person (unter 18 Jahren)</div><div class="grid2">
+          <label><span data-de="Vorname der vertretungsberechtigten Person" data-en="Representative’s first name">Vorname der vertretungsberechtigten Person</span> *<input name="guardianFirst" maxlength="80" disabled/></label>
+          <label><span data-de="Nachname der vertretungsberechtigten Person" data-en="Representative’s last name">Nachname der vertretungsberechtigten Person</span> *<input name="guardianLast" maxlength="80" disabled/></label>
+          </div><label class="check"><input name="guardianAuthority" type="checkbox" disabled/><span data-de="Ich bin befugt, das Kind gesetzlich zu vertreten, und stimme seiner Teilnahme zu." data-en="I am authorised to legally represent the child and consent to their participation.">Ich bin befugt, das Kind gesetzlich zu vertreten, und stimme seiner Teilnahme zu.</span></label></div>
+          <label><span data-de="Telefonnummer" data-en="Telephone number">Telefonnummer</span> *</label>
+          <div class="phone"><select name="phoneCountry" aria-label="Ländervorwahl" required></select><input name="phone" type="tel" inputmode="tel" required maxlength="35" placeholder="151 12345678" aria-label="Telefonnummer" autocomplete="tel-national" aria-describedby="phone-hint"/></div>
+          <p id="phone-hint" class="hint" role="status" data-de="Wähle die Ländervorwahl oder gib eine internationale Nummer ein." data-en="Select the country code or enter an international number.">Wähle die Ländervorwahl oder gib eine internationale Nummer ein.</p>
+          <label><span data-de="Straße und Hausnummer" data-en="Street and house number">Straße und Hausnummer</span> *<input name="street" required maxlength="150" autocomplete="street-address"/></label>
+          <div class="grid2"><label><span data-de="Postleitzahl" data-en="Postal code">Postleitzahl</span> *<input name="zip" required maxlength="20" autocomplete="postal-code"/></label>
+          <label><span data-de="Ort" data-en="City">Ort</span> *<input name="city" required maxlength="80" autocomplete="address-level2"/></label></div>
+        </section>
+        <section class="panel"><h2><span>03</span> <b data-de="Wie hast du uns gefunden?" data-en="How did you find us?">Wie hast du uns gefunden?</b></h2>
+          <label><span data-de="Wie bist du auf uns aufmerksam geworden?" data-en="How did you hear about us?">Wie bist du auf uns aufmerksam geworden?</span> *
+          <select name="source" required><option value="" data-de="Bitte wählen" data-en="Please select">Bitte wählen</option>{choices.source.map(([v,de,en]) => <option value={v} data-de={de} data-en={en}>{de}</option>)}</select></label>
+          <label id="other-source" hidden><span data-de="Sonstiges (optional)" data-en="Other (optional)">Sonstiges (optional)</span><input name="otherSource" maxlength="150" disabled/></label>
+          <label><span data-de="Wurdest du persönlich von einem Elements-Mitglied geworben?" data-en="Were you personally referred by an Elements member?">Wurdest du persönlich von einem Elements-Mitglied geworben?</span> *
+            <select name="referral" required><option value="" data-de="Bitte wählen" data-en="Please select">Bitte wählen</option>{choices.referral.map(([v,de,en]) => <option value={v} data-de={de} data-en={en}>{de}</option>)}</select></label>
+          <div id="referrer" hidden><label><span data-de="Vor- und Nachname des werbenden Mitglieds" data-en="First and last name of the referring member">Vor- und Nachname des werbenden Mitglieds</span> *<input name="referrerName" maxlength="160" disabled/></label><p class="hint" data-de="Damit können wir die Empfehlung dem richtigen Mitglied zuordnen." data-en="This helps us attribute the referral to the correct member.">Damit können wir die Empfehlung dem richtigen Mitglied zuordnen.</p></div>
+        </section>
+        <section class="panel"><h2><span>04</span> <b data-de="Teilnahmebedingungen" data-en="Participation terms">Teilnahmebedingungen</b></h2>
+          <div class="terms">
+          {terms.de.map(([title,body],i) => <div><h3 data-de={title} data-en={terms.en[i][0]}>{i+1}. {title}</h3><p data-de={body} data-en={terms.en[i][1]}>{body}</p></div>)}
+          </div>
+          <label class="check"><input type="checkbox" name="accepted" required/><span data-de="Ich habe die Teilnahmebedingungen und Haftungshinweise gelesen und akzeptiere sie." data-en="I have read and accept the participation terms and liability notices.">Ich habe die Teilnahmebedingungen und Haftungshinweise gelesen und akzeptiere sie.</span> *</label>
+          <label class="check"><input type="checkbox" name="privacy" required/><span><span data-de="Ich habe die" data-en="I have read the">Ich habe die</span> <a href="/datenschutz" target="_blank" rel="noopener" data-de="Datenschutzhinweise" data-en="privacy notice">Datenschutzhinweise</a> <span data-de="zur Kenntnis genommen." data-en=".">zur Kenntnis genommen.</span> *</span></label>
+        </section>
+        <section class="panel"><h2><span>05</span> <b data-de="Unterschrift" data-en="Signature">Unterschrift</b></h2>
+        <p class="hint" id="sig-hint" data-de="Bitte mit dem Finger, einem Stift oder der Maus unterschreiben. Bei Minderjährigen unterschreibt die vertretungsberechtigte Person." data-en="Please sign using your finger, pen or mouse. For minors, the legal representative must sign.">Bitte mit dem Finger, einem Stift oder der Maus unterschreiben. Bei Minderjährigen unterschreibt die vertretungsberechtigte Person.</p>
+        <canvas id="signature" width="900" height="270" role="img" aria-label="Unterschriftenfeld" aria-describedby="sig-hint"></canvas>
+        <div class="signature-row"><span id="sig-status" role="status"></span><button class="secondary" type="button" id="clear" data-de="Unterschrift löschen" data-en="Clear signature">Unterschrift löschen</button></div>
+        <p class="hint" data-de="Falls du nicht selbst digital unterschreiben kannst, hilft dir unser Team vor Ort." data-en="If you cannot sign digitally yourself, our team can help you on site.">Falls du nicht selbst digital unterschreiben kannst, hilft dir unser Team vor Ort.</p>
+        </section>
+        <div class="demo" data-de="Spam-Schutz: Cloudflare Turnstile wird vor dem Live-Betrieb eingerichtet. In dieser Vorschau findet keine externe Prüfung statt." data-en="Spam protection: Cloudflare Turnstile will be set up before launch. No external verification occurs in this preview.">Spam-Schutz: Cloudflare Turnstile wird vor dem Live-Betrieb eingerichtet. In dieser Vorschau findet keine externe Prüfung statt.</div>
+        <div id="errors" role="alert" tabindex="-1" hidden></div>
+        <button class="submit" type="submit" data-de="Testformular prüfen" data-en="Check test form">Testformular prüfen</button>
+        <p class="hint" data-de="* Pflichtfelder" data-en="* Required fields">* Pflichtfelder</p>
+        <section class="panel" id="test-result" hidden tabindex="-1"><h2 data-de="Test erfolgreich" data-en="Test successful">Test erfolgreich</h2><p data-de="So werden die Angaben für die interne E-Mail zusammengefasst. Es wurde nichts versendet." data-en="This is how the data will be summarised for the internal email. Nothing was sent.">So werden die Angaben für die interne E-Mail zusammengefasst. Es wurde nichts versendet.</p><pre id="result-data"></pre></section>
+      </fieldset>
+      </form>
     </div>
   </section>
 </BaseLayout>
-
-
+<style>
+  #preview-fields {border:0;min-width:0;padding:0;margin:0}
+  #waiver { color:#f6f9fb; line-height:1.55; }
+  .toprow {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .eyebrow {color:#ff5960;font-size:.8rem;font-weight:700;letter-spacing:.15em}
+  .lang-switch {display:flex;border:1px solid #48505c;border-radius:8px;overflow:hidden}
+  .lang-switch button {padding:8px 14px;background:#141b24;cursor:pointer}
+  .lang-switch button[aria-pressed=true] {background:#fff;color:#0b1520;font-weight:700}
+  .intro {color:#b4bdc8;margin:16px 0 24px}
+  .demo {background:#1d2330;border:1px solid #63666d;border-radius:8px;padding:12px 16px;font-size:.875rem;margin:16px 0;color:#e5e8ec}
+  .panel {background:#09121c;border:1px solid #303842;box-shadow:0 6px 25px #0003;border-radius:14px;padding:clamp(16px,4vw,28px);margin:18px 0}
+  h2 {display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700;margin-bottom:16px}
+  h2 span {font-size:.8rem;color:#ff7075;font-weight:700}
+  .grid2 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  label {display:block;font-weight:600;font-size:.9rem;margin:12px 0}
+  input:not([type=checkbox]),select {display:block;width:100%;min-width:0;background:#141b24;color:#fff;border:1px solid #606b79;border-radius:7px;min-height:46px;padding:10px 12px;font-size:16px;margin-top:6px;color-scheme:dark;box-sizing:border-box}
+  input[aria-invalid=true],select[aria-invalid=true] {border-color:#ff7777}
+  input[type=checkbox] {width:20px;height:20px;accent-color:#f52027;flex-shrink:0;margin-top:2px}
+  .check {display:flex;gap:10px;align-items:flex-start;font-weight:400}
+  .check a {color:#ff777d;text-decoration:underline}
+  .phone {display:grid;grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr);gap:10px}
+  .hint {color:#b7c0ca;font-size:.85rem;margin:8px 0}
+  .subheading {color:#f6f9fb;font-size:.95rem;font-weight:700;margin-top:16px;border-top:1px solid #303842;padding-top:12px}
+  .terms {background:#111b26;border-radius:8px;padding:16px}
+  .terms h3 {font-weight:700;margin:14px 0 6px;color:#fff}
+  .terms h3:first-child {margin-top:0}
+  .terms p {color:#cbd2da;font-size:.9rem;line-height:1.6;margin:0 0 12px}
+  canvas {width:100%;height:auto;display:block;touch-action:none;background:#fff;border-radius:8px;border:2px solid #b5bdc9;cursor:crosshair}
+  .signature-row {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .secondary {padding:9px 14px;border:1px solid #657181;border-radius:7px;cursor:pointer}
+  .submit {background:#bd001b;border-radius:8px;color:#fff;font-weight:700;padding:15px;width:100%;cursor:pointer}
+  #errors {background:#372020;border:1px solid #ff7777;padding:15px;border-radius:7px;margin-bottom:12px}
+  #result-data {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.6;margin-top:12px}
+  [hidden] {display:none!important}
+  @media(max-width:520px){.grid2 {grid-template-columns:1fr} #waiver h1 {font-size:clamp(1.45rem,6.8vw,2.1rem);overflow-wrap:anywhere;line-height:1.13}}
+</style>
 <script>
-  const storageKey = 'elementsjj-cookie-consent';
-  const placeholder = document.getElementById('form123-consent-placeholder');
-  const form123Button = document.getElementById('form123-consent-button');
-
-  const readConsent = () => {
-    try {
-      const rawConsent = window.localStorage.getItem(storageKey);
-      if (!rawConsent) return null;
-      if (rawConsent === 'accepted') return { essential: true, external: false };
-      return JSON.parse(rawConsent);
-    } catch {
-      return null;
-    }
-  };
-
-  const saveExternalConsent = () => {
-    const consent = { essential: true, external: true, updatedAt: new Date().toISOString() };
-    try {
-      window.localStorage.setItem(storageKey, JSON.stringify(consent));
-    } catch {
-      // Wenn localStorage nicht verfügbar ist, laden wir das Formular nur für den aktuellen Seitenaufruf.
-    }
-    window.dispatchEvent(new CustomEvent('elementsjj:consent-updated', { detail: consent }));
-  };
-
-  const load123Form = () => {
-    if (!placeholder || placeholder.dataset.loaded === 'true') return;
-    const source = placeholder.dataset.form123Src;
-    if (!source) return;
-
-    const script = document.createElement('script');
-    script.type = 'text/javascript';
-    script.defer = true;
-    script.src = source;
-    script.dataset.role = 'form';
-    script.dataset.defaultWidth = '800px';
-    script.dataset.customVars = 'hasEmbedFormStyle=1';
-
-    placeholder.dataset.loaded = 'true';
-    placeholder.replaceWith(script);
-  };
-
-  if (readConsent()?.external) {
-    load123Form();
+  import { parsePhoneNumberFromString, getCountries, getCountryCallingCode } from 'libphonenumber-js/max';
+  import { choices } from '../data/waiver';
+  const form = document.querySelector<HTMLFormElement>('#waiver-form')!;
+  const root = document.querySelector<HTMLElement>('#waiver')!;
+  const errors = document.querySelector<HTMLElement>('#errors')!;
+  const result = document.querySelector<HTMLElement>('#test-result')!;
+  const input = (name:string) => form.elements.namedItem(name) as HTMLInputElement;
+  const select = (name:string) => form.elements.namedItem(name) as HTMLSelectElement;
+  let lang: 'de'|'en' = 'de';
+  const T = (de:string,en:string) => lang==='de'?de:en;
+  const birth = input('birthDate');
+  const date = new Date();
+  const localISO = (d:Date) => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  birth.max = localISO(date);
+  function toggleGroup(id:string, visible:boolean, required:string[] = []) {
+    const group = document.getElementById(id)!;
+    group.hidden = !visible;
+    group.querySelectorAll<HTMLInputElement>('input').forEach(el => {el.disabled=!visible;el.required=visible && required.includes(el.name);if(!visible){if(el.type==='checkbox') el.checked=false;else el.value='';}});
   }
-
-  form123Button?.addEventListener('click', () => {
-    saveExternalConsent();
-    load123Form();
+  function isMinor() {if(!birth.value) return false; const cutoff = new Date(date.getFullYear()-18,date.getMonth(),date.getDate());return birth.value>localISO(cutoff) && birth.value<=birth.max;}
+  function dependent() {toggleGroup('guardian',isMinor(),['guardianFirst','guardianLast','guardianAuthority']);toggleGroup('referrer',select('referral').value==='yes',['referrerName']);toggleGroup('other-source',select('source').value==='other');}
+  const phone = input('phone'), country = select('phoneCountry');
+  function countryOptions() {
+    const current=country.value||'DE';const names=new Intl.DisplayNames([lang],{type:'region'});
+    country.replaceChildren(...getCountries().sort((a,b)=>(names.of(a)||a).localeCompare(names.of(b)||b,lang)).map(c=>Object.assign(document.createElement('option'),{value:c,textContent:(names.of(c)||c)+' (+'+getCountryCallingCode(c)+')'})));
+    country.value=current;
+  }
+  const normalizedPhone = () => parsePhoneNumberFromString(phone.value.replace(/^00/,'+'),country.value as any);
+  function validatePhone(show:boolean) {
+    const number=normalizedPhone();const valid=!!number?.isValid();
+    phone.setCustomValidity(!phone.value||valid?'':T('Bitte prüfe die Telefonnummer und Ländervorwahl.','Please check the telephone number and country code.'));
+    if(show && phone.value) {phone.setAttribute('aria-invalid',String(!valid));document.querySelector('#phone-hint')!.textContent=valid ? T('Plausible Telefonnummer: ','Plausible telephone number: ')+number!.formatInternational() : phone.validationMessage;}
+    return valid;
+  }
+  const canvas=document.querySelector<HTMLCanvasElement>('#signature')!;
+  const ctx=canvas.getContext('2d')!;ctx.strokeStyle='#111';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
+  let previous:{x:number,y:number}|null=null, signed=false, active:number|null=null;
+  function point(e:PointerEvent){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
+  function signatureStatus(){document.querySelector('#sig-status')!.textContent=signed?T('Unterschrift vorhanden','Signature captured'):T('Noch nicht unterschrieben','Not yet signed');}
+  canvas.addEventListener('pointerdown',e=>{if(active!==null)return;active=e.pointerId;canvas.setPointerCapture(e.pointerId);previous=point(e);});
+  canvas.addEventListener('pointermove',e=>{if(previous===null||e.pointerId!==active)return;const p=point(e);if(Math.hypot(p.x-previous.x,p.y-previous.y)<.8)return;ctx.beginPath();ctx.moveTo(previous.x,previous.y);ctx.lineTo(p.x,p.y);ctx.stroke();previous=p;signed=true;signatureStatus();});
+  const stop=(e:PointerEvent)=>{if(e.pointerId===active){active=null;previous=null;}};
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,stop as EventListener);
+  document.querySelector('#clear')!.addEventListener('click',()=>{ctx.clearRect(0,0,canvas.width,canvas.height);signed=false;signatureStatus();});
+  function translate(){
+    root.lang=lang;
+    root.querySelectorAll<HTMLElement>('[data-de][data-en]').forEach(el=>{el.textContent=el.dataset[lang]!;if(el.tagName==='H3'){const pos=Array.from(root.querySelectorAll('h3')).indexOf(el);el.textContent=(pos+1)+'. '+el.textContent;}});
+    root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+    country.setAttribute('aria-label',T('Ländervorwahl','Country code'));phone.setAttribute('aria-label',T('Telefonnummer','Telephone number'));canvas.setAttribute('aria-label',T('Unterschriftenfeld','Signature pad'));
+    Array.from(form.elements).forEach(el=>(el as HTMLInputElement).setCustomValidity?.(''));countryOptions();validatePhone(false);signatureStatus();
+    errors.hidden=true;result.hidden=true;
+    input('accepted').checked=false;
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.lang as 'de'|'en';if(next!==lang){lang=next;ctx.clearRect(0,0,canvas.width,canvas.height);signed=false;translate();}}));
+  form.addEventListener('change',e=>{const el=e.target as HTMLInputElement;el?.setCustomValidity?.('');dependent();result.hidden=true;});
+  phone.addEventListener('input',()=>{phone.setCustomValidity('');phone.removeAttribute('aria-invalid');});
+  phone.addEventListener('blur',()=>validatePhone(true));
+  country.addEventListener('change',()=>validatePhone(true));
+  function displayChoice(key:keyof typeof choices){return choices[key].find(c=>c[0]===select(key).value)?.[1]||'';}
+  form.addEventListener('submit',e=>{
+    e.preventDefault();dependent();validatePhone(true);result.hidden=true;errors.hidden=true;
+    const invalid=Array.from(form.elements).find(el=> (el as HTMLInputElement).willValidate && !(el as HTMLInputElement).validity.valid) as HTMLInputElement|undefined;
+    if(invalid){errors.textContent=T('Bitte prüfe alle markierten Pflichtfelder.','Please check the highlighted required fields.');errors.hidden=false;invalid.setAttribute('aria-invalid','true');
+      if(invalid!==phone) {
+        const message=invalid.validity.valueMissing?T('Bitte fülle dieses Feld aus.','Please complete this field.'):invalid.validity.typeMismatch?T('Bitte gib eine gültige E-Mail-Adresse ein.','Please enter a valid email address.'):T('Bitte überprüfe deine Eingabe.','Please check your entry.');
+        invalid.setCustomValidity(message);
+      }
+      invalid.focus();invalid.reportValidity();return;}
+    if(!signed){errors.textContent=T('Bitte füge deine Unterschrift hinzu.','Please add your signature.');errors.hidden=false;errors.focus();return;}
+    document.querySelector('#result-data')!.textContent=[
+      'Schulort: '+displayChoice('location'),'Sportart: '+displayChoice('sport'),'Teilnehmer: '+input('firstName').value+' '+input('lastName').value,'Geburtsdatum: '+birth.value,
+      ...(isMinor()?['Vertretung: '+input('guardianFirst').value+' '+input('guardianLast').value]:[]),'E-Mail: '+input('email').value,'Telefon: '+normalizedPhone()!.number,'Adresse: '+input('street').value+', '+input('zip').value+' '+input('city').value,'Herkunft: '+displayChoice('source')+(select('source').value==='other'?' – '+input('otherSource').value:''),'Geworben: '+displayChoice('referral'),...(select('referral').value==='yes'?['Werbendes Mitglied: '+input('referrerName').value]:[]),'Sprache des unterschriebenen Texts: '+lang.toUpperCase(),'Unterschrift: vorhanden'
+    ].join('\n');
+    result.hidden=false;result.focus();
   });
-
-  window.addEventListener('elementsjj:consent-updated', (event) => {
-    if (event instanceof CustomEvent && event.detail?.external) {
-      load123Form();
-    }
-  });
+  form.addEventListener('input',e=>{const el=e.target as HTMLInputElement;el?.removeAttribute('aria-invalid');el?.setCustomValidity?.('');result.hidden=true;});
+  countryOptions();dependent();signatureStatus();
+  document.querySelector<HTMLFieldSetElement>('#preview-fields')!.disabled=false;
 </script>
