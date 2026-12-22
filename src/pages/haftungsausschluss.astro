@@ -8,7 +8,7 @@ import { choices, terms } from '../data/waiver';
       <div class="toprow"><p class="eyebrow">ELEMENTS JIU JITSU</p><div class="lang-switch" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
       <h1 class="font-display text-4xl font-bold uppercase sm:text-5xl" data-de="Teilnahmebedingungen und Haftungshinweise" data-en="Participation terms and liability notices">Teilnahmebedingungen und Haftungshinweise</h1>
       <p class="intro" data-de="Bitte fülle das Formular vor dem Training aus." data-en="Please complete this form before training.">Bitte fülle das Formular vor dem Training aus.</p>
-      <div class="demo" data-de="Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert." data-en="Preview – use test data only. No data will be transmitted or stored.">Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert.</div>
+      <div id="preview-banner" class="demo" data-de="Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert." data-en="Preview – use test data only. No data will be transmitted or stored.">Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert.</div>
       <noscript><p class="demo">Diese Vorschau benötigt JavaScript. / This preview requires JavaScript.</p></noscript>
       <form id="waiver-form" method="dialog" autocomplete="off" novalidate>
         <fieldset id="preview-fields" disabled>
@@ -25,7 +25,7 @@ import { choices, terms } from '../data/waiver';
           <label><span data-de="Geburtsdatum" data-en="Date of birth">Geburtsdatum</span> *<input name="birthDate" type="date" required min="1900-01-01" autocomplete="bday"/></label>
           <label><span data-de="E-Mail" data-en="Email">E-Mail</span> *<input name="email" type="email" required maxlength="254" autocomplete="email"/></label>
           </div>
-          <div id="guardian" hidden><div class="subheading" data-de="Gesetzlich vertretungsberechtigte Person (unter 18 Jahren)" data-en="Legal representative (under 18)">Gesetzlich vertretungsberechtigte Person (unter 18 Jahren)</div><div class="grid2">
+          <div id="guardian" hidden><p class="hint" data-de="Bei Minderjährigen muss die vertretungsberechtigte Person vor Ort unterschreiben." data-en="For minors, the legal representative must sign in person at the gym.">Bei Minderjährigen muss die vertretungsberechtigte Person vor Ort unterschreiben.</p><div class="subheading" data-de="Gesetzlich vertretungsberechtigte Person (unter 18 Jahren)" data-en="Legal representative (under 18)">Gesetzlich vertretungsberechtigte Person (unter 18 Jahren)</div><div class="grid2">
           <label><span data-de="Vorname der vertretungsberechtigten Person" data-en="Representative’s first name">Vorname der vertretungsberechtigten Person</span> *<input name="guardianFirst" maxlength="80" disabled/></label>
           <label><span data-de="Nachname der vertretungsberechtigten Person" data-en="Representative’s last name">Nachname der vertretungsberechtigten Person</span> *<input name="guardianLast" maxlength="80" disabled/></label>
           </div><label class="check"><input name="guardianAuthority" type="checkbox" disabled/><span data-de="Ich bin befugt, das Kind gesetzlich zu vertreten, und stimme seiner Teilnahme zu." data-en="I am authorised to legally represent the child and consent to their participation.">Ich bin befugt, das Kind gesetzlich zu vertreten, und stimme seiner Teilnahme zu.</span></label></div>
@@ -57,10 +57,12 @@ import { choices, terms } from '../data/waiver';
         <div class="signature-row"><span id="sig-status" role="status"></span><button class="secondary" type="button" id="clear" data-de="Unterschrift löschen" data-en="Clear signature">Unterschrift löschen</button></div>
         <p class="hint" data-de="Falls du nicht selbst digital unterschreiben kannst, hilft dir unser Team vor Ort." data-en="If you cannot sign digitally yourself, our team can help you on site.">Falls du nicht selbst digital unterschreiben kannst, hilft dir unser Team vor Ort.</p>
         </section>
-        <div class="demo" data-de="Spam-Schutz: Cloudflare Turnstile wird vor dem Live-Betrieb eingerichtet. In dieser Vorschau findet keine externe Prüfung statt." data-en="Spam protection: Cloudflare Turnstile will be set up before launch. No external verification occurs in this preview.">Spam-Schutz: Cloudflare Turnstile wird vor dem Live-Betrieb eingerichtet. In dieser Vorschau findet keine externe Prüfung statt.</div>
+        <div id="captcha-preview" class="demo" data-de="Spam-Schutz: Cloudflare Turnstile wird vor dem Live-Betrieb eingerichtet. In dieser Vorschau findet keine externe Prüfung statt." data-en="Spam protection: Cloudflare Turnstile will be set up before launch. No external verification occurs in this preview.">Spam-Schutz: Cloudflare Turnstile wird vor dem Live-Betrieb eingerichtet. In dieser Vorschau findet keine externe Prüfung statt.</div>
+        <div id="captcha" hidden></div><p id="captcha-status" role="status" class="hint" hidden></p><div hidden aria-hidden="true"><label>Website<input name="hp" tabindex="-1" autocomplete="off"/></label></div>
         <div id="errors" role="alert" tabindex="-1" hidden></div>
-        <button class="submit" type="submit" data-de="Testformular prüfen" data-en="Check test form">Testformular prüfen</button>
+        <button id="submit-waiver" class="submit" type="submit" data-de="Testformular prüfen" data-en="Check test form">Testformular prüfen</button>
         <p class="hint" data-de="* Pflichtfelder" data-en="* Required fields">* Pflichtfelder</p>
+        <section class="panel" id="sent-result" hidden tabindex="-1" role="status"><h2 data-de="Vielen Dank!" data-en="Thank you!">Vielen Dank!</h2><p data-de="Deine Teilnahmeerklärung wurde erfolgreich übermittelt. Bitte melde dich vor dem Training bei unserem Team." data-en="Your participation declaration has been submitted. Please check in with our team before training.">Deine Teilnahmeerklärung wurde erfolgreich übermittelt. Bitte melde dich vor dem Training bei unserem Team.</p><p id="submission-id"></p></section>
         <section class="panel" id="test-result" hidden tabindex="-1"><h2 data-de="Test erfolgreich" data-en="Test successful">Test erfolgreich</h2><p data-de="So werden die Angaben für die interne E-Mail zusammengefasst. Es wurde nichts versendet." data-en="This is how the data will be summarised for the internal email. Nothing was sent.">So werden die Angaben für die interne E-Mail zusammengefasst. Es wurde nichts versendet.</p><pre id="result-data"></pre></section>
       </fieldset>
       </form>
@@ -105,7 +107,7 @@ import { choices, terms } from '../data/waiver';
 </style>
 <script>
   import { parsePhoneNumberFromString, getCountries, getCountryCallingCode } from 'libphonenumber-js/max';
-  import { choices } from '../data/waiver';
+  import { choices, version } from '../data/waiver';
   const form = document.querySelector<HTMLFormElement>('#waiver-form')!;
   const root = document.querySelector<HTMLElement>('#waiver')!;
   const errors = document.querySelector<HTMLElement>('#errors')!;
@@ -113,6 +115,49 @@ import { choices, terms } from '../data/waiver';
   const input = (name:string) => form.elements.namedItem(name) as HTMLInputElement;
   const select = (name:string) => form.elements.namedItem(name) as HTMLSelectElement;
   let lang: 'de'|'en' = 'de';
+  const googleEndpoint = import.meta.env.PUBLIC_WAIVER_WEBHOOK || '';
+  const allowedEndpoint = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(googleEndpoint);
+  let mode:'preview'|'test'|'live'='preview', siteKey='', captchaToken='', busy=false, sent=false, uncertain=false;
+  let widgetId:string|undefined;
+  const submitButton=document.querySelector<HTMLButtonElement>('#submit-waiver')!;
+  const captchaContainer=document.querySelector<HTMLElement>('#captcha')!;
+  const captchaStatus=document.querySelector<HTMLElement>('#captcha-status')!;
+  let submissionId='';
+  const turnstile=()=> (window as any).turnstile;
+  function showCaptchaStatus(de:string,en:string){captchaStatus.textContent=T(de,en);captchaStatus.hidden=false;}
+  function applyMode(){
+    const previewBanner=document.querySelector<HTMLElement>('#preview-banner')!;
+    const captchaPreview=document.querySelector<HTMLElement>('#captcha-preview')!;
+    previewBanner.hidden=mode==='live';captchaPreview.hidden=mode!=='preview';captchaContainer.hidden=mode==='preview';
+    if(mode==='test') {previewBanner.textContent=T('TESTBETRIEB – bitte ausschließlich erfundene Testdaten verwenden. Es wird keine E-Mail versendet und keine echte Anmeldung gespeichert.','TEST MODE – use synthetic test data only. No email is sent and no actual registration is stored.');}
+    submitButton.textContent=sent?T('Gesendet','Submitted'):mode==='preview'?T('Testformular prüfen','Check test form'):mode==='test'?T('Test-Erklärung senden','Submit test declaration'):T('Teilnahmeerklärung absenden','Submit participation declaration');
+    submitButton.disabled=busy||sent||uncertain;
+  }
+  function renderCaptcha(){
+    const api=turnstile();if(!api||mode==='preview'||!siteKey)return;
+    if(widgetId!==undefined)api.remove(widgetId);
+    captchaToken='';
+    widgetId=api.render(captchaContainer,{sitekey:siteKey,action:'waiver',language:lang,theme:'dark',size:'flexible','refresh-expired':'auto',
+      callback:(token:string)=>{captchaToken=token;captchaStatus.hidden=true;},
+      'expired-callback':()=>{captchaToken='';showCaptchaStatus('Sicherheitsprüfung wird erneuert.','Refreshing security check.');},
+      'error-callback':()=>{captchaToken='';showCaptchaStatus('Sicherheitsprüfung konnte nicht geladen werden. Bitte versuche es erneut oder wende dich an unser Team.','The security check could not load. Please try again or ask our team.');}
+    });
+  }
+  async function configure(){
+    if(location.protocol==='file:'||!allowedEndpoint)return;
+    try{
+      const response=await fetch(googleEndpoint,{cache:'no-store',credentials:'omit',redirect:'follow'});
+      if(!response.ok)return;
+      const cfg=await response.json();
+      if(cfg.enabled===true&&['test','live'].includes(cfg.mode)&&typeof cfg.siteKey==='string'){
+        mode=cfg.mode;siteKey=cfg.siteKey;applyMode();
+        const script=document.createElement('script');script.async=true;script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.onload=()=>{const api=turnstile();if(api)api.ready(renderCaptcha);};script.onerror=()=>showCaptchaStatus('Sicherheitsprüfung nicht verfügbar.','Security check unavailable.');
+        document.head.appendChild(script);
+      }
+    }catch{/* Demo remains available; no information is transmitted. */}
+  }
+
   const T = (de:string,en:string) => lang==='de'?de:en;
   const birth = input('birthDate');
   const date = new Date();
@@ -141,13 +186,15 @@ import { choices, terms } from '../data/waiver';
   const canvas=document.querySelector<HTMLCanvasElement>('#signature')!;
   const ctx=canvas.getContext('2d')!;ctx.strokeStyle='#111';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
   let previous:{x:number,y:number}|null=null, signed=false, active:number|null=null;
+  let strokes:number[][][]=[], currentStroke:number[][]|null=null, pointCount=0;
+  function clearSignature(){ctx.clearRect(0,0,canvas.width,canvas.height);signed=false;strokes=[];currentStroke=null;pointCount=0;active=null;previous=null;signatureStatus();}
   function point(e:PointerEvent){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
   function signatureStatus(){document.querySelector('#sig-status')!.textContent=signed?T('Unterschrift vorhanden','Signature captured'):T('Noch nicht unterschrieben','Not yet signed');}
-  canvas.addEventListener('pointerdown',e=>{if(active!==null)return;active=e.pointerId;canvas.setPointerCapture(e.pointerId);previous=point(e);});
-  canvas.addEventListener('pointermove',e=>{if(previous===null||e.pointerId!==active)return;const p=point(e);if(Math.hypot(p.x-previous.x,p.y-previous.y)<.8)return;ctx.beginPath();ctx.moveTo(previous.x,previous.y);ctx.lineTo(p.x,p.y);ctx.stroke();previous=p;signed=true;signatureStatus();});
-  const stop=(e:PointerEvent)=>{if(e.pointerId===active){active=null;previous=null;}};
+  canvas.addEventListener('pointerdown',e=>{if(active!==null)return;active=e.pointerId;canvas.setPointerCapture(e.pointerId);previous=point(e);previous.x=Math.min(canvas.width,Math.max(0,previous.x));previous.y=Math.min(canvas.height,Math.max(0,previous.y));currentStroke=[[Math.round(previous.x*10)/10,Math.round(previous.y*10)/10]];pointCount++;});
+  canvas.addEventListener('pointermove',e=>{if(previous===null||e.pointerId!==active||!currentStroke)return;const raw=point(e),p={x:Math.min(canvas.width,Math.max(0,raw.x)),y:Math.min(canvas.height,Math.max(0,raw.y))};if(pointCount>=4900){clearSignature();errors.textContent=T('Die Unterschrift ist zu lang. Bitte unterschreibe erneut.','The signature is too long. Please sign again.');errors.hidden=false;return;}if(Math.hypot(p.x-previous.x,p.y-previous.y)<.8)return;ctx.beginPath();ctx.moveTo(previous.x,previous.y);ctx.lineTo(p.x,p.y);ctx.stroke();previous=p;currentStroke.push([Math.round(p.x*10)/10,Math.round(p.y*10)/10]);pointCount++;signed=true;signatureStatus();});
+  const stop=(e:PointerEvent)=>{if(e.pointerId===active){if(currentStroke&&currentStroke.length>=2)strokes.push(currentStroke);currentStroke=null;active=null;previous=null;}};
   for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,stop as EventListener);
-  document.querySelector('#clear')!.addEventListener('click',()=>{ctx.clearRect(0,0,canvas.width,canvas.height);signed=false;signatureStatus();});
+  document.querySelector('#clear')!.addEventListener('click',()=>{clearSignature();});
   function translate(){
     root.lang=lang;
     root.querySelectorAll<HTMLElement>('[data-de][data-en]').forEach(el=>{el.textContent=el.dataset[lang]!;if(el.tagName==='H3'){const pos=Array.from(root.querySelectorAll('h3')).indexOf(el);el.textContent=(pos+1)+'. '+el.textContent;}});
@@ -155,16 +202,16 @@ import { choices, terms } from '../data/waiver';
     country.setAttribute('aria-label',T('Ländervorwahl','Country code'));phone.setAttribute('aria-label',T('Telefonnummer','Telephone number'));canvas.setAttribute('aria-label',T('Unterschriftenfeld','Signature pad'));
     Array.from(form.elements).forEach(el=>(el as HTMLInputElement).setCustomValidity?.(''));countryOptions();validatePhone(false);signatureStatus();
     errors.hidden=true;result.hidden=true;
-    input('accepted').checked=false;
+    input('accepted').checked=false;applyMode();if(mode!=='preview') renderCaptcha();
   }
-  root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.lang as 'de'|'en';if(next!==lang){lang=next;ctx.clearRect(0,0,canvas.width,canvas.height);signed=false;translate();}}));
+  root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.lang as 'de'|'en';if(next!==lang){lang=next;clearSignature();translate();}}));
   form.addEventListener('change',e=>{const el=e.target as HTMLInputElement;el?.setCustomValidity?.('');dependent();result.hidden=true;});
   phone.addEventListener('input',()=>{phone.setCustomValidity('');phone.removeAttribute('aria-invalid');});
   phone.addEventListener('blur',()=>validatePhone(true));
   country.addEventListener('change',()=>validatePhone(true));
   function displayChoice(key:keyof typeof choices){return choices[key].find(c=>c[0]===select(key).value)?.[1]||'';}
-  form.addEventListener('submit',e=>{
-    e.preventDefault();dependent();validatePhone(true);result.hidden=true;errors.hidden=true;
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(busy||sent||uncertain)return;dependent();validatePhone(true);result.hidden=true;errors.hidden=true;
     const invalid=Array.from(form.elements).find(el=> (el as HTMLInputElement).willValidate && !(el as HTMLInputElement).validity.valid) as HTMLInputElement|undefined;
     if(invalid){errors.textContent=T('Bitte prüfe alle markierten Pflichtfelder.','Please check the highlighted required fields.');errors.hidden=false;invalid.setAttribute('aria-invalid','true');
       if(invalid!==phone) {
@@ -172,7 +219,33 @@ import { choices, terms } from '../data/waiver';
         invalid.setCustomValidity(message);
       }
       invalid.focus();invalid.reportValidity();return;}
-    if(!signed){errors.textContent=T('Bitte füge deine Unterschrift hinzu.','Please add your signature.');errors.hidden=false;errors.focus();return;}
+    if(!signed||!strokes.length||active!==null){errors.textContent=T('Bitte füge deine Unterschrift hinzu.','Please add your signature.');errors.hidden=false;errors.focus();return;}
+    if(mode!=='preview'){
+      if(!captchaToken){errors.textContent=T('Bitte warte auf die Sicherheitsprüfung. Deine Angaben bleiben erhalten.','Please wait for the security check. Your entries are retained.');errors.hidden=false;errors.focus();return;}
+      if(!submissionId)submissionId=crypto.randomUUID();
+      busy=true;applyMode();const originalToken=captchaToken;
+      const payload:Record<string,unknown>={id:submissionId,termsVersion:version,lang,phone:normalizedPhone()!.number,strokes,token:originalToken};
+      for(const field of ['location','sport','source','referral'])payload[field]=select(field).value;
+      for(const field of ['firstName','lastName','birthDate','email','street','zip','city','guardianFirst','guardianLast','otherSource','referrerName','hp'])payload[field]=input(field).value;
+      for(const field of ['accepted','privacy','guardianAuthority'])payload[field]=input(field).checked;
+      try{
+        const res=await fetch(googleEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},cache:'no-store',credentials:'omit',redirect:'follow',body:JSON.stringify(payload)});
+        const answer=await res.json();
+        if(res.ok&&answer.ok===true&&answer.id===submissionId&&(mode==='live'?answer.test!==true:answer.test===true)){
+          sent=true;const panel=document.querySelector<HTMLElement>('#sent-result')!;
+          if(mode==='test'){panel.querySelector('h2')!.textContent=T('Test erfolgreich','Test successful');panel.querySelector('p')!.textContent=T('Keine E-Mail versendet und keine Anmeldung gespeichert.','No email sent and no registration stored.');}
+          document.querySelector('#submission-id')!.textContent='ID: '+submissionId;panel.hidden=false;panel.focus();
+          // Blank personal inputs and signature from the now-finished page.
+          form.reset();clearSignature();dependent();
+        }else if(['mail_uncertain','archive_uncertain','in_progress'].includes(answer.code)){
+          uncertain=true;errors.textContent=T('Der Versandstatus ist unklar. Bitte zeige unserem Team diese Vorgangs-ID, statt erneut abzusenden: ','Delivery status is uncertain. Please show our team this ID instead of resubmitting: ')+submissionId;errors.hidden=false;errors.focus();
+        }else{
+          errors.textContent=T('Die Erklärung wurde nicht übermittelt. Prüfe deine Angaben und versuche es nach erneuter Sicherheitsprüfung.','The declaration was not submitted. Please check your entries and try again after a new security check.');errors.hidden=false;errors.focus();
+        }
+      }catch{uncertain=true;errors.textContent=T('Die Verbindung wurde unterbrochen. Bitte frage unser Team, ob dieser Vorgang eingegangen ist: ','Connection interrupted. Please ask our team whether this submission arrived: ')+submissionId;errors.hidden=false;errors.focus();}
+      finally{captchaToken='';if(!sent&&!uncertain&&widgetId!==undefined)turnstile()?.reset(widgetId);busy=false;applyMode();}
+      return;
+    }
     document.querySelector('#result-data')!.textContent=[
       'Schulort: '+displayChoice('location'),'Sportart: '+displayChoice('sport'),'Teilnehmer: '+input('firstName').value+' '+input('lastName').value,'Geburtsdatum: '+birth.value,
       ...(isMinor()?['Vertretung: '+input('guardianFirst').value+' '+input('guardianLast').value]:[]),'E-Mail: '+input('email').value,'Telefon: '+normalizedPhone()!.number,'Adresse: '+input('street').value+', '+input('zip').value+' '+input('city').value,'Herkunft: '+displayChoice('source')+(select('source').value==='other'?' – '+input('otherSource').value:''),'Geworben: '+displayChoice('referral'),...(select('referral').value==='yes'?['Werbendes Mitglied: '+input('referrerName').value]:[]),'Sprache des unterschriebenen Texts: '+lang.toUpperCase(),'Unterschrift: vorhanden'
@@ -181,5 +254,5 @@ import { choices, terms } from '../data/waiver';
   });
   form.addEventListener('input',e=>{const el=e.target as HTMLInputElement;el?.removeAttribute('aria-invalid');el?.setCustomValidity?.('');result.hidden=true;});
   countryOptions();dependent();signatureStatus();
-  document.querySelector<HTMLFieldSetElement>('#preview-fields')!.disabled=false;
+  document.querySelector<HTMLFieldSetElement>('#preview-fields')!.disabled=false;configure();
 </script>
