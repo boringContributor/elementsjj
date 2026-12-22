@@ -9,7 +9,8 @@ import { choices, terms } from '../data/waiver';
       <h1 class="font-display text-4xl font-bold uppercase sm:text-5xl" data-de="Teilnahmebedingungen und Haftungshinweise" data-en="Participation terms and liability notices">Teilnahmebedingungen und Haftungshinweise</h1>
       <p class="intro" data-de="Bitte fülle das Formular vor dem Training aus." data-en="Please complete this form before training.">Bitte fülle das Formular vor dem Training aus.</p>
       <div id="preview-banner" class="demo" data-de="Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert." data-en="Preview – use test data only. No data will be transmitted or stored.">Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert.</div>
-      <noscript><p class="demo">Diese Vorschau benötigt JavaScript. / This preview requires JavaScript.</p></noscript>
+      <noscript><p class="demo">Dieses Formular benötigt JavaScript. Bitte sprich bei Bedarf unser Team an. / This form requires JavaScript. Please ask our team if needed.</p></noscript>
+      <p class="hint" data-de="Wir verarbeiten die Angaben über Google für die Teilnahmeerklärung, PDF-Ablage und Übermittlung an unser Team. Cloudflare Turnstile prüft automatisierte Eingaben. Wenn du das Online-Formular nicht nutzen möchtest, sprich bitte unser Team vor dem Training an." data-en="We use Google to process your details, archive your signed PDF and send it to our team. Cloudflare Turnstile checks for automated submissions. If you prefer not to use the online form, please speak to our team before training.">Wir verarbeiten die Angaben über Google für die Teilnahmeerklärung, PDF-Ablage und Übermittlung an unser Team. Cloudflare Turnstile prüft automatisierte Eingaben. Wenn du das Online-Formular nicht nutzen möchtest, sprich bitte unser Team vor dem Training an.</p>
       <form id="waiver-form" method="dialog" autocomplete="off" novalidate>
         <fieldset id="preview-fields" disabled>
         <section class="panel"><h2><span>01</span> <b data-de="Training" data-en="Training">Training</b></h2>
@@ -116,8 +117,9 @@ import { choices, terms } from '../data/waiver';
   const select = (name:string) => form.elements.namedItem(name) as HTMLSelectElement;
   let lang: 'de'|'en' = 'de';
   // Public deployment URL only; credentials remain exclusively in the Apps Script properties.
-  // This draft points to a fixture-only staging deployment and must not be merged before release checks.
+  // The same endpoint is gated server-side; only the official website hostnames allow live submissions.
   const googleEndpoint = import.meta.env.PUBLIC_WAIVER_WEBHOOK || 'https://script.google.com/macros/s/AKfycby851HKgfn_lyKqf9lRQ30AvmFcfvc2G1Nw9Jzjs_t-NmGBd0Cnk-vUMt2yqex3R0H0/exec';
+  const productionHost=['elementsjiujitsu.de','www.elementsjiujitsu.de'].includes(location.hostname);
   const allowedEndpoint = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(googleEndpoint);
   let mode:'preview'|'pending'|'unavailable'|'test'|'live'=location.protocol==='file:'?'preview':'pending', siteKey='', captchaToken='', busy=false, sent=false, uncertain=false;
   let widgetId:string|undefined;
@@ -159,6 +161,7 @@ import { choices, terms } from '../data/waiver';
       if(!response.ok)throw Error('config unavailable');
       const cfg=await response.json();
       if(cfg.enabled===true&&['test','live'].includes(cfg.mode)&&typeof cfg.siteKey==='string'){
+        if((productionHost&&cfg.mode!=='live')||(!productionHost&&cfg.mode==='live')){mode='unavailable';applyMode();return;}
         mode=cfg.mode;siteKey=cfg.siteKey;applyMode();
         const script=document.createElement('script');script.async=true;script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
         script.onload=()=>{if(turnstile())renderCaptcha();else showCaptchaStatus('Sicherheitsprüfung nicht verfügbar.','Security check unavailable.');};script.onerror=()=>showCaptchaStatus('Sicherheitsprüfung nicht verfügbar.','Security check unavailable.');
