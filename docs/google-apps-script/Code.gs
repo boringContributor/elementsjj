@@ -164,11 +164,11 @@ function archiveAndMail_(p,d,hash){
  const folderId=folderCheck_(p);
  if(MailApp.getRemainingDailyQuota()<1)fail_('quota');
  const now=new Date(),stamp=Utilities.formatDate(now,'Europe/Berlin','dd.MM.yyyy HH:mm:ss z (XXX)');
- const fields=fields_(d);const pdf=makePdf_(fields,WAIVER_TERMS[d.lang],signaturePng_(d.strokes),stamp,d.id,d.lang,false).setName('Elements-Teilnahmeerklaerung-'+d.id+'.pdf');
+ const fields=fields_(d);const pdf=makePdf_(fields,WAIVER_TERMS[d.lang],signaturePng_(d.strokes),stamp,d.id,d.lang,false).setName('Teilnahmeerklärung - '+(d.last+' '+d.first).replace(/[<>:"/\\|?*]/g,'-').replace(/\s+/g,' ').trim()+'.pdf');
  if(pdf.getBytes().length<1000)fail_('pdf_failed');
  state_(p,d.id,hash,'archiving');
  let file;
- try{file=Drive.Files.create({name:pdf.getName(),mimeType:'application/pdf',parents:[folderId],description:'Teilnahmeerklärung | '+stamp+' | '+FORM_VERSION},pdf,{fields:'id,parents,size'});if(!file.id||!file.parents.includes(folderId)||Number(file.size)!==pdf.getBytes().length)throw Error('archive');}catch(e){state_(p,d.id,hash,'archive_uncertain');return {ok:false,code:'archive_uncertain',id:d.id};}
+ try{file=Drive.Files.create({name:pdf.getName(),mimeType:'application/pdf',parents:[folderId],description:'Teilnahmeerklärung | '+stamp+' | '+FORM_VERSION+' | Vorgang: '+d.id},pdf,{fields:'id,parents,size'});if(!file.id||!file.parents.includes(folderId)||Number(file.size)!==pdf.getBytes().length)throw Error('archive');}catch(e){state_(p,d.id,hash,'archive_uncertain');return {ok:false,code:'archive_uncertain',id:d.id};}
  state_(p,d.id,hash,'sending',file.id);
  try{MailApp.sendEmail({to:p.getProperty('WAIVER_RECIPIENT'),subject:'Elements – Teilnahmeerklärung – '+d.location[1],body:'Neue Teilnahmeerklärung\n\n'+fields.map(r=>r[0]+': '+r[1]).join('\n')+'\n\nZeitpunkt: '+stamp+'\nVorgang: '+d.id+'\nDie unterschriebene PDF befindet sich im Anhang. Eine Empfehlung ist zunächst eine Angabe des Teilnehmers, kein bestätigter Prämienanspruch.',attachments:[pdf],name:'Elements Jiu Jitsu – Teilnahmeformular'});}catch(e){state_(p,d.id,hash,'mail_uncertain',file.id);return {ok:false,code:'mail_uncertain',id:d.id};}
  state_(p,d.id,hash,'sent',file.id);return {ok:true,id:d.id};
