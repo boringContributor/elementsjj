@@ -115,9 +115,11 @@ import { choices, terms } from '../data/waiver';
   const input = (name:string) => form.elements.namedItem(name) as HTMLInputElement;
   const select = (name:string) => form.elements.namedItem(name) as HTMLSelectElement;
   let lang: 'de'|'en' = 'de';
-  const googleEndpoint = import.meta.env.PUBLIC_WAIVER_WEBHOOK || '';
+  // Public deployment URL only; credentials remain exclusively in the Apps Script properties.
+  // This draft points to a fixture-only staging deployment and must not be merged before release checks.
+  const googleEndpoint = import.meta.env.PUBLIC_WAIVER_WEBHOOK || 'https://script.google.com/macros/s/AKfycby851HKgfn_lyKqf9lRQ30AvmFcfvc2G1Nw9Jzjs_t-NmGBd0Cnk-vUMt2yqex3R0H0/exec';
   const allowedEndpoint = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(googleEndpoint);
-  let mode:'preview'|'test'|'live'='preview', siteKey='', captchaToken='', busy=false, sent=false, uncertain=false;
+  let mode:'preview'|'pending'|'unavailable'|'test'|'live'=location.protocol==='file:'?'preview':'pending', siteKey='', captchaToken='', busy=false, sent=false, uncertain=false;
   let widgetId:string|undefined;
   const submitButton=document.querySelector<HTMLButtonElement>('#submit-waiver')!;
   const captchaContainer=document.querySelector<HTMLElement>('#captcha')!;
@@ -128,13 +130,17 @@ import { choices, terms } from '../data/waiver';
   function applyMode(){
     const previewBanner=document.querySelector<HTMLElement>('#preview-banner')!;
     const captchaPreview=document.querySelector<HTMLElement>('#captcha-preview')!;
-    previewBanner.hidden=mode==='live';captchaPreview.hidden=mode!=='preview';captchaContainer.hidden=mode==='preview';
+    previewBanner.hidden=mode==='live';captchaPreview.hidden=mode!=='preview';captchaContainer.hidden=mode!=='test'&&mode!=='live';
+    const blocked=mode==='pending'||mode==='unavailable';
+    document.querySelector<HTMLFieldSetElement>('#preview-fields')!.disabled=blocked;
+    if(mode==='pending') previewBanner.textContent=T('Formular wird geladen. Bitte warte einen Moment.','Loading the form. Please wait a moment.');
+    if(mode==='unavailable') previewBanner.textContent=T('Das Formular ist derzeit nicht verfügbar. Bitte lade die Seite erneut oder melde dich vor Ort bei unserem Team. Es wurde nichts übermittelt.','The form is currently unavailable. Please reload or ask our team at the gym. Nothing has been submitted.');
     if(mode==='test') {previewBanner.textContent=T('TESTBETRIEB – bitte ausschließlich erfundene Testdaten verwenden. Es wird keine E-Mail versendet und keine echte Anmeldung gespeichert.','TEST MODE – use synthetic test data only. No email is sent and no actual registration is stored.');}
     submitButton.textContent=sent?T('Gesendet','Submitted'):mode==='preview'?T('Testformular prüfen','Check test form'):mode==='test'?T('Test-Erklärung senden','Submit test declaration'):T('Teilnahmeerklärung absenden','Submit participation declaration');
-    submitButton.disabled=busy||sent||uncertain;
+    submitButton.disabled=blocked||busy||sent||uncertain;
   }
   function renderCaptcha(){
-    const api=turnstile();if(!api||mode==='preview'||!siteKey)return;
+    const api=turnstile();if(!api||(mode!=='test'&&mode!=='live')||!siteKey)return;
     if(widgetId!==undefined)api.remove(widgetId);
     captchaToken='';
     widgetId=api.render(captchaContainer,{sitekey:siteKey,action:'waiver',language:lang,theme:'dark',size:'flexible','refresh-expired':'auto',
@@ -144,18 +150,22 @@ import { choices, terms } from '../data/waiver';
     });
   }
   async function configure(){
-    if(location.protocol==='file:'||!allowedEndpoint)return;
+    if(mode==='preview')return;
+    if(!allowedEndpoint){mode='unavailable';applyMode();return;}
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12000);
     try{
-      const response=await fetch(googleEndpoint,{cache:'no-store',credentials:'omit',redirect:'follow'});
-      if(!response.ok)return;
+      const response=await fetch(googleEndpoint,{cache:'no-store',credentials:'omit',redirect:'follow',signal:controller.signal});
+      if(!response.ok)throw Error('config unavailable');
       const cfg=await response.json();
       if(cfg.enabled===true&&['test','live'].includes(cfg.mode)&&typeof cfg.siteKey==='string'){
         mode=cfg.mode;siteKey=cfg.siteKey;applyMode();
         const script=document.createElement('script');script.async=true;script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        script.onload=()=>{const api=turnstile();if(api)api.ready(renderCaptcha);};script.onerror=()=>showCaptchaStatus('Sicherheitsprüfung nicht verfügbar.','Security check unavailable.');
+        script.onload=()=>{if(turnstile())renderCaptcha();else showCaptchaStatus('Sicherheitsprüfung nicht verfügbar.','Security check unavailable.');};script.onerror=()=>showCaptchaStatus('Sicherheitsprüfung nicht verfügbar.','Security check unavailable.');
         document.head.appendChild(script);
-      }
-    }catch{/* Demo remains available; no information is transmitted. */}
+      }else{mode='unavailable';applyMode();}
+    }catch{mode='unavailable';applyMode();}
+    finally{clearTimeout(timeout);}
   }
 
   const T = (de:string,en:string) => lang==='de'?de:en;
@@ -211,7 +221,7 @@ import { choices, terms } from '../data/waiver';
   country.addEventListener('change',()=>validatePhone(true));
   function displayChoice(key:keyof typeof choices){return choices[key].find(c=>c[0]===select(key).value)?.[1]||'';}
   form.addEventListener('submit',async e=>{
-    e.preventDefault();if(busy||sent||uncertain)return;dependent();validatePhone(true);result.hidden=true;errors.hidden=true;
+    e.preventDefault();if(busy||sent||uncertain||mode==='pending'||mode==='unavailable')return;dependent();validatePhone(true);result.hidden=true;errors.hidden=true;
     const invalid=Array.from(form.elements).find(el=> (el as HTMLInputElement).willValidate && !(el as HTMLInputElement).validity.valid) as HTMLInputElement|undefined;
     if(invalid){errors.textContent=T('Bitte prüfe alle markierten Pflichtfelder.','Please check the highlighted required fields.');errors.hidden=false;invalid.setAttribute('aria-invalid','true');
       if(invalid!==phone) {
@@ -254,5 +264,5 @@ import { choices, terms } from '../data/waiver';
   });
   form.addEventListener('input',e=>{const el=e.target as HTMLInputElement;el?.removeAttribute('aria-invalid');el?.setCustomValidity?.('');result.hidden=true;});
   countryOptions();dependent();signatureStatus();
-  document.querySelector<HTMLFieldSetElement>('#preview-fields')!.disabled=false;configure();
+  applyMode();configure();
 </script>
