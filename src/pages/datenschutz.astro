@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 
-const updatedAt = '15. Juli 2026';
+const updatedAt = '22. Dezember 2026';
 ---
 
 <BaseLayout
@@ -42,7 +42,7 @@ const updatedAt = '15. Juli 2026';
     <p>
       Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei handelt es
       sich z. B. um Daten, die Sie in das bereitgestellte Buchungs-Formular von MATOOL zur Anmeldung
-      für ein kostenloses Probetraining, in das Haftungsausschluss-Formular von 123FormBuilder
+      für ein kostenloses Probetraining, in unser Formular für digitale Teilnahmeerklärungen
       oder bei einer Kontaktaufnahme über WhatsApp eingeben.
     </p>
     <p>
@@ -88,9 +88,7 @@ const updatedAt = '15. Juli 2026';
     <p>
       Diese Website wird verschlüsselt per HTTPS ausgeliefert. Dadurch werden Daten, die zwischen
       Ihrem Browser und der Website übertragen werden, gegen unbefugtes Mitlesen geschützt.
-      Soweit Hosting- oder technische Dienstleister personenbezogene Daten in unserem Auftrag
-      verarbeiten, setzen wir diese auf Grundlage eines Vertrags zur Auftragsverarbeitung nach
-      Art. 28 DSGVO ein.
+      Informationen über die konkret eingesetzten externen Dienste finden Sie nachfolgend.
     </p>
 
     <h2>3. Allgemeine Hinweise und Pflichtinformationen</h2>
@@ -174,30 +172,53 @@ const updatedAt = '15. Juli 2026';
       <a href="https://www.matool.de" target="_blank" rel="noopener noreferrer">https://www.matool.de</a>.
     </p>
 
-    <h3>123FormBuilder Haftungsausschluss-Formular</h3>
+    <h3>Digitale Teilnahmeerklärung und Haftungshinweise</h3>
     <p>
-      Für die digitale Teilnahmeerklärung bzw. den Haftungsausschluss binden wir ein externes
-      Formular des Dienstes 123FormBuilder, 123FormBuilder S.R.L., Tudor Vladimirescu Street 10,
-      Building 3, 6th floor, Timișoara 300195, Rumänien, ein. Das Formular wird erst geladen, wenn
-      Sie externe Inhalte akzeptieren oder den Ladebutton auf der Haftungsausschluss-Seite aktiv
-      betätigen.
+      Zur Organisation des Trainings und zur Dokumentation der Teilnahme stellen wir ein direkt auf
+      unserer Website eingebundenes Formular bereit. Wir verarbeiten Name, Geburtsdatum,
+      Kontakt- und Adressdaten, Standort und Sportart, Bestätigungen, Unterschrift sowie Datum,
+      Uhrzeit und eine Vorgangskennung. Bei Minderjährigen erfassen wir zusätzlich den Namen und
+      die Bestätigung der gesetzlich vertretungsberechtigten Person.
     </p>
     <p>
-      Beim Laden und bei der Nutzung des Formulars können personenbezogene Daten wie Ihre
-      IP-Adresse, Browser- und Geräteinformationen sowie die von Ihnen eingegebenen Angaben an
-      123FormBuilder übertragen und dort verarbeitet werden. Hierzu können insbesondere Name,
-      Kontaktdaten, Geburtsdatum, Angaben zur Teilnahmefähigkeit, Erklärungen zum Haftungsausschluss
-      und ggf. Unterschriftsdaten gehören. Die Verarbeitung dient der Dokumentation der
-      Teilnahmevoraussetzungen und der Organisation des Trainingsbetriebs.
+      Wir verwenden die Angaben zur Prüfung der Teilnahmevoraussetzungen, zur Abwicklung der
+      Teilnahme sowie zur Dokumentation und gegebenenfalls Geltendmachung, Ausübung oder Abwehr
+      von Rechtsansprüchen. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b DSGVO, soweit die
+      Verarbeitung zur Durchführung vorvertraglicher oder vertraglicher Maßnahmen erforderlich
+      ist, sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Dokumentation und
+      Rechtssicherheit des Trainingsbetriebs). Freiwillige Angaben dazu, wie Sie von uns erfahren
+      haben oder von welchem Mitglied Sie geworben wurden, dienen der Auswertung und Zuordnung
+      von Empfehlungen und Prämien nach Art. 6 Abs. 1 lit. f DSGVO; die Option „Keine Angabe“
+      steht zur Verfügung.
     </p>
     <p>
-      Die Verarbeitung der Formularangaben erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO
-      (Durchführung vorvertraglicher bzw. vertraglicher Maßnahmen) sowie, soweit rechtliche
-      Nachweis- und Aufbewahrungspflichten betroffen sind, auf Grundlage von Art. 6 Abs. 1 lit. c
-      DSGVO. Weitere Informationen zum Datenschutz bei 123FormBuilder finden Sie unter:
-      <a href="https://www.123formbuilder.com/privacy.html" target="_blank" rel="noopener noreferrer">
-        https://www.123formbuilder.com/privacy.html
-      </a>.
+      Das Formular sendet die Angaben über eine Schnittstelle mit Google Apps Script an Google
+      (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Aus den Angaben
+      entsteht eine PDF-Datei, die wir in einem zugriffsbeschränkten Google-Drive-Ordner ablegen
+      und dem zuständigen Elements-Team per E-Mail übermitteln. Bei der Nutzung können auch
+      technische Verbindungsdaten wie die IP-Adresse verarbeitet werden. Google verarbeitet
+      Daten gegebenenfalls auch außerhalb des EWR. Informationen zur Datenverarbeitung und zu
+      den von Google beschriebenen Übermittlungsgrundlagen finden Sie unter
+      <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>
+      und
+      <a href="https://policies.google.com/privacy/frameworks?hl=de" target="_blank" rel="noopener noreferrer">Rahmen für Datenübermittlungen</a>.
+      Für die Speicherung gelten die unter „Speicherdauer“ genannten Kriterien, einschließlich
+      der für mögliche Rechtsansprüche erforderlichen Aufbewahrung. Wenn Sie das Online-Formular
+      nicht nutzen können oder möchten, wenden Sie sich bitte vor dem Training an unser Team.
+    </p>
+    <h3>Cloudflare Turnstile (Schutz des Teilnahmeformulars)</h3>
+    <p>
+      Zum Schutz vor Spam und automatisierten Eingaben verwenden wir auf der Formularseite
+      Cloudflare Turnstile von Cloudflare, Inc. Dabei werden technische Signale wie IP-Adresse,
+      Browser- und Verbindungsmerkmale sowie der Ursprung der Website verarbeitet, um eine
+      Sicherheitsprüfung vorzunehmen. Der Inhalt der Formularfelder und die Unterschrift
+      werden nicht an Turnstile übertragen. Die Verarbeitung erfolgt auf Grundlage unseres
+      berechtigten Interesses an einer sicheren und funktionsfähigen Website (Art. 6 Abs. 1
+      lit. f DSGVO); soweit für diesen Zweck technisch zwingend erforderliche Endgerätezugriffe
+      stattfinden, gilt § 25 Abs. 2 Nr. 2 TDDDG. Weitere Informationen, auch zu möglichen
+      Drittlandübermittlungen, finden Sie in den
+      <a href="https://www.cloudflare.com/de-de/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">Turnstile-Datenschutzhinweisen</a>
+      und der <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare-Datenschutzerklärung</a>.
     </p>
     <h3>Google Maps Routenlinks</h3>
     <p>
@@ -247,10 +268,9 @@ const updatedAt = '15. Juli 2026';
       Art. 6 Abs. 1 lit. f DSGVO in Verbindung mit § 25 Abs. 2 Nr. 2 TDDDG.
     </p>
     <p>
-      Externe Inhalte, insbesondere das Buchungsformular von MATOOL für das Probetraining und das
-      Haftungsausschluss-Formular von 123FormBuilder, werden erst nach Ihrer Zustimmung geladen.
-      Erst beim Laden dieser Formulare können personenbezogene Daten wie Ihre IP-Adresse an den
-      jeweiligen Anbieter übertragen und dort Cookies oder ähnliche Technologien eingesetzt werden.
+      Das externe Buchungsformular von MATOOL für das Probetraining wird erst nach Ihrer Zustimmung
+      geladen. Erst beim Laden des Buchungsformulars können personenbezogene Daten wie Ihre
+      IP-Adresse an den Anbieter übertragen und dort Cookies oder ähnliche Technologien eingesetzt werden.
       Rechtsgrundlage für das Laden externer Inhalte ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a
       DSGVO und § 25 Abs. 1 TDDDG.
     </p>
