@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 
-const updatedAt = '22. Dezember 2026';
+const updatedAt = '23. Dezember 2026';
 ---
 
 <BaseLayout
@@ -192,16 +192,29 @@ const updatedAt = '22. Dezember 2026';
       steht zur Verfügung.
     </p>
     <p>
-      Das Formular sendet die Angaben über eine Schnittstelle mit Google Apps Script an Google
-      (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Aus den Angaben
-      entsteht eine PDF-Datei, die wir in einem zugriffsbeschränkten Google-Drive-Ordner ablegen
-      und dem zuständigen Elements-Team per E-Mail übermitteln. Bei der Nutzung können auch
-      technische Verbindungsdaten wie die IP-Adresse verarbeitet werden. Google verarbeitet
-      Daten gegebenenfalls auch außerhalb des EWR. Informationen zur Datenverarbeitung und zu
-      den von Google beschriebenen Übermittlungsgrundlagen finden Sie unter
+      Für die Verarbeitung der Formularangaben nutzen wir die geschäftlichen Dienste von Google
+      Workspace (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland).
+      Über Google Apps Script wird aus den übermittelten Angaben automatisiert eine PDF-Datei
+      erzeugt. Diese wird in einem zugriffsbeschränkten Ordner in Google Drive gespeichert und
+      über Gmail dem zuständigen Elements-Team per E-Mail übermittelt. Bei der Nutzung können
+      auch technische Verbindungsdaten wie die IP-Adresse verarbeitet werden. Google verarbeitet
+      die Formulardaten im Rahmen der beauftragten Workspace-Dienste als Auftragsverarbeiter
+      nach Art. 28 DSGVO. Hierzu haben wir mit Google einen Auftragsverarbeitungsvertrag
+      (Cloud Data Processing Addendum) abgeschlossen.
+    </p>
+    <p>
+      Bei der Bereitstellung dieser Dienste kann Google auch Unterauftragsverarbeiter einsetzen
+      und Daten außerhalb des Europäischen Wirtschaftsraums (EWR) verarbeiten. Für solche
+      Datenübermittlungen sieht der Auftragsverarbeitungsvertrag je nach Empfängerland und
+      Voraussetzungen einen Angemessenheitsbeschluss nach Art. 45 DSGVO oder geeignete Garantien
+      nach Art. 46 DSGVO, insbesondere die einschlägigen EU-Standardvertragsklauseln, vor.
+      Die vertraglichen Garantien sind im
+      <a href="https://cloud.google.com/terms/data-processing-addendum/" target="_blank" rel="noopener noreferrer">Zusatz zur Verarbeitung von Cloud-Daten</a>
+      erläutert; eine Kopie der einschlägigen Garantien kann zudem bei uns angefragt werden.
+      Weitere Informationen finden Sie in der
       <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>
-      und
-      <a href="https://policies.google.com/privacy/frameworks?hl=de" target="_blank" rel="noopener noreferrer">Rahmen für Datenübermittlungen</a>.
+      und in Googles
+      <a href="https://workspace.google.com/terms/subprocessors/" target="_blank" rel="noopener noreferrer">Übersicht der Unterauftragsverarbeiter</a>.
       Für die Speicherung gelten die unter „Speicherdauer“ genannten Kriterien, einschließlich
       der für mögliche Rechtsansprüche erforderlichen Aufbewahrung. Wenn Sie das Online-Formular
       nicht nutzen können oder möchten, wenden Sie sich bitte vor dem Training an unser Team.
