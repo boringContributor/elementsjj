@@ -118,7 +118,7 @@ import { choices, terms } from '../data/waiver';
   let lang: 'de'|'en' = 'de';
   // Public deployment URL only; credentials remain exclusively in the Apps Script properties.
   // The same endpoint is gated server-side; only the official website hostnames allow live submissions.
-  const googleEndpoint = import.meta.env.PUBLIC_WAIVER_WEBHOOK || 'https://script.google.com/macros/s/AKfycby851HKgfn_lyKqf9lRQ30AvmFcfvc2G1Nw9Jzjs_t-NmGBd0Cnk-vUMt2yqex3R0H0/exec';
+  const googleEndpoint = import.meta.env.PUBLIC_WAIVER_WEBHOOK || 'https://script.google.com/macros/s/AKfycbzp8QUnUgQREdZqNpQq3k6Xq0JsndI2Ty-imMtogU-NDysgIfwqVrF744xmthY4vmO1Gg/exec';
   const productionHost=['elementsjiujitsu.de','www.elementsjiujitsu.de'].includes(location.hostname);
   const allowedEndpoint = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(googleEndpoint);
   let mode:'preview'|'pending'|'unavailable'|'test'|'live'=location.protocol==='file:'?'preview':'pending', siteKey='', captchaToken='', busy=false, sent=false, uncertain=false;
