@@ -93,7 +93,7 @@ import { languages } from '../data/waiver-languages';
   #preview-fields {border:0;min-width:0;padding:0;margin:0}
   #waiver { color:#f6f9fb; line-height:1.55; }
   .toprow {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-  .eyebrow {color:#ff5960;font-size:.8rem;font-weight:700;letter-spacing:.15em}
+  .eyebrow {color:var(--color-primary,#f52027);font-size:.8rem;font-weight:700;letter-spacing:.15em}
   .lang-switch {display:flex;align-items:center;gap:8px;margin:0;max-width:65%;font-size:.875rem}
   .lang-switch select {margin:0;width:auto;min-width:120px;max-width:100%;padding:8px 12px;min-height:44px}
   #waiver[dir="rtl"] {font-family:Arial,Tahoma,sans-serif}
@@ -105,14 +105,14 @@ import { languages } from '../data/waiver-languages';
   .demo {background:#1d2330;border:1px solid #63666d;border-radius:8px;padding:12px 16px;font-size:.875rem;margin:16px 0;color:#e5e8ec}
   .panel {background:#09121c;border:1px solid #303842;box-shadow:0 6px 25px #0003;border-radius:14px;padding:clamp(16px,4vw,28px);margin:18px 0}
   h2 {display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700;margin-bottom:16px}
-  h2 span {font-size:.8rem;color:#ff7075;font-weight:700}
+  h2 span {font-size:.8rem;color:var(--color-primary,#f52027);font-weight:700}
   .grid2 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
   label {display:block;font-weight:600;font-size:.9rem;margin:12px 0}
   input:not([type=checkbox]),select {display:block;width:100%;min-width:0;background:#141b24;color:#fff;border:1px solid #606b79;border-radius:7px;min-height:46px;padding:10px 12px;font-size:16px;margin-top:6px;color-scheme:dark;box-sizing:border-box}
   input[aria-invalid=true],select[aria-invalid=true] {border-color:#ff7777}
-  input[type=checkbox] {width:20px;height:20px;accent-color:#f52027;flex-shrink:0;margin-top:2px}
+  input[type=checkbox] {width:20px;height:20px;accent-color:var(--color-primary,#f52027);flex-shrink:0;margin-top:2px}
   .check {display:flex;gap:10px;align-items:flex-start;font-weight:400}
-  .check a {color:#ff777d;text-decoration:underline}
+  .check a {color:var(--color-primary,#f52027);text-decoration:underline}
   .phone {display:grid;grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr);gap:10px}
   .hint {color:#b7c0ca;font-size:.85rem;margin:8px 0}
   .subheading {color:#f6f9fb;font-size:.95rem;font-weight:700;margin-top:16px;border-top:1px solid #303842;padding-top:12px}
@@ -123,7 +123,7 @@ import { languages } from '../data/waiver-languages';
   canvas {width:100%;height:auto;display:block;touch-action:none;background:#fff;border-radius:8px;border:2px solid #b5bdc9;cursor:crosshair}
   .signature-row {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
   .secondary {padding:9px 14px;border:1px solid #657181;border-radius:7px;cursor:pointer}
-  .submit {background:#bd001b;border-radius:8px;color:#fff;font-weight:700;padding:15px;width:100%;cursor:pointer}
+  .submit {background:var(--color-primary,#f52027);border-radius:8px;color:#fff;font-size:1.2rem;font-weight:700;padding:15px;width:100%;cursor:pointer}
   #errors {background:#372020;border:1px solid #ff7777;padding:15px;border-radius:7px;margin-bottom:12px}
   #result-data {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.6;margin-top:12px}
   .address-grid {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
@@ -135,7 +135,7 @@ import { languages } from '../data/waiver-languages';
   .sent-confirmation h2,.success-dialog h2 {display:block;font-size:clamp(1.3rem,4vw,1.65rem);margin-bottom:10px}
   .success-dialog p,.sent-confirmation p {color:#dae3ec;margin:0 0 16px}
   .success-actions {display:grid;gap:12px;margin-top:24px}
-  .next-waiver,.close-success {min-height:50px;width:100%;font-size:1rem}
+  .next-waiver,.close-success {min-height:50px;width:100%}.close-success{font-size:1rem}
   .sent-confirmation .next-waiver {margin-top:8px;max-width:380px}
   .close-success:focus-visible,.next-waiver:focus-visible {outline:3px solid #fff;outline-offset:3px}
   [hidden] {display:none!important}
