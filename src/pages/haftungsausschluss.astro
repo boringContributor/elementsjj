@@ -253,7 +253,26 @@ import { choices, terms } from '../data/waiver';
         }else if(['mail_uncertain','archive_uncertain','in_progress'].includes(answer.code)){
           uncertain=true;errors.textContent=T('Der Versandstatus ist unklar. Bitte zeige unserem Team diese Vorgangs-ID, statt erneut abzusenden: ','Delivery status is uncertain. Please show our team this ID instead of resubmitting: ')+submissionId;errors.hidden=false;errors.focus();
         }else{
-          errors.textContent=T('Die Erklärung wurde nicht übermittelt. Prüfe deine Angaben und versuche es nach erneuter Sicherheitsprüfung.','The declaration was not submitted. Please check your entries and try again after a new security check.');errors.hidden=false;errors.focus();
+          const code = typeof answer.code==='string' ? answer.code : '';
+          const messages:Record<string,[string,string]> = {
+            captcha_invalid:['Die Sicherheitsprüfung wurde vom Server nicht akzeptiert. Bitte warte auf den neuen grünen Haken und tippe erneut auf Absenden. Deine Eingaben bleiben erhalten.','The server rejected the security check. Wait for the new green check mark and submit again. Your entries are retained.'],
+            captcha_unavailable:['Die Sicherheitsprüfung ist vorübergehend nicht erreichbar. Bitte versuche es gleich erneut.','The security check is temporarily unavailable. Please try again shortly.'],
+            invalid_signature:['Die Unterschrift konnte nicht verarbeitet werden. Bitte lösche nur die Unterschrift und unterschreibe erneut.','The signature could not be processed. Please clear only the signature and sign again.'],
+            invalid_phone:['Die Telefonnummer konnte nicht bestätigt werden. Bitte prüfe die Telefonnummer und Ländervorwahl.','The telephone number could not be validated. Check the phone number and country code.'],
+            invalid_birthdate:['Bitte überprüfe das Geburtsdatum.','Please check the date of birth.'],
+            invalid_email:['Bitte überprüfe die E-Mail-Adresse.','Please check the email address.'],
+            confirmation_required:['Bitte prüfe beide Bestätigungen. Falls sie bereits gesetzt sind, wende dich an unser Team.','Check both confirmations. If they are already selected, please ask our team.'],
+            guardian_required:['Bitte ergänze die Bestätigung der gesetzlichen Vertretung.','Please add the legal representative’s confirmation.'],
+            invalid_choice:['Bitte prüfe die Auswahlfelder für Schulort, Sportart und Herkunft/Empfehlung.','Please check the location, sport and referral selections.'],
+            invalid_field:['Mindestens eine Angabe konnte nicht verarbeitet werden. Bitte prüfe insbesondere Vor-/Nachname, Adresse und gegebenenfalls die gesetzliche Vertretung.','At least one entry could not be processed. Check your name, address and legal representative if applicable.'],
+            terms_version:['Das Formular ist nicht mehr aktuell. Bitte wende dich an unser Team, bevor du es neu lädst.','The form is out of date. Ask our team before reloading it.'],
+            busy:['Die Übermittlung ist gerade ausgelastet. Bitte versuche es nach der neuen Sicherheitsprüfung erneut.','The service is busy. Please retry after the new security check.'],
+            disabled:['Die Übermittlung ist momentan nicht verfügbar. Bitte wende dich an unser Team.','Submission is currently unavailable. Please ask our team.'],
+            bad_request:['Die Erklärung konnte technisch nicht verarbeitet werden. Bitte wende dich an unser Team.','The declaration could not be processed. Please ask our team.'],
+            quota:['Die Übermittlung ist derzeit nicht verfügbar. Bitte wende dich an unser Team.','Submission is currently unavailable. Please ask our team.']
+          };
+          const message=messages[code]||['Die Erklärung wurde nicht übermittelt. Bitte wende dich mit der Vorgangs-ID an unser Team.','The declaration was not submitted. Please contact our team with the reference ID.'];
+          errors.textContent=T(message[0],message[1])+' ('+T('Fehlercode','Error code')+': '+(Object.prototype.hasOwnProperty.call(messages,code)?code:'unknown')+'; ID: '+submissionId+')';errors.hidden=false;errors.focus();
         }
       }catch{uncertain=true;errors.textContent=T('Die Verbindung wurde unterbrochen. Bitte frage unser Team, ob dieser Vorgang eingegangen ist: ','Connection interrupted. Please ask our team whether this submission arrived: ')+submissionId;errors.hidden=false;errors.focus();}
       finally{captchaToken='';if(!sent&&!uncertain&&widgetId!==undefined)turnstile()?.reset(widgetId);busy=false;applyMode();}
