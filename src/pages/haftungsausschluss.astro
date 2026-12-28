@@ -62,6 +62,7 @@ import { choices, terms } from '../data/waiver';
         <div id="captcha-preview" class="demo" data-de="Spam-Schutz: Cloudflare Turnstile wird vor dem Live-Betrieb eingerichtet. In dieser Vorschau findet keine externe Prüfung statt." data-en="Spam protection: Cloudflare Turnstile will be set up before launch. No external verification occurs in this preview.">Spam-Schutz: Cloudflare Turnstile wird vor dem Live-Betrieb eingerichtet. In dieser Vorschau findet keine externe Prüfung statt.</div>
         <div id="captcha" hidden></div><p id="captcha-status" role="status" class="hint" hidden></p><div hidden aria-hidden="true"><label>Website<input name="hp" tabindex="-1" autocomplete="off"/></label></div>
         <div id="errors" role="alert" tabindex="-1" hidden></div>
+        <button id="check-receipt" type="button" class="secondary" hidden data-de="Versandstatus erneut prüfen" data-en="Check submission status again">Versandstatus erneut prüfen</button>
         <button id="submit-waiver" class="submit" type="submit" data-de="Testformular prüfen" data-en="Check test form">Testformular prüfen</button>
         <p class="hint" data-de="* Pflichtfelder" data-en="* Required fields">* Pflichtfelder</p>
 
@@ -157,7 +158,8 @@ import { choices, terms } from '../data/waiver';
   const submitButton=document.querySelector<HTMLButtonElement>('#submit-waiver')!;
   const captchaContainer=document.querySelector<HTMLElement>('#captcha')!;
   const captchaStatus=document.querySelector<HTMLElement>('#captcha-status')!;
-  let submissionId='';
+  let submissionId='', receiptKey='';
+  const receiptButton=document.querySelector<HTMLButtonElement>('#check-receipt')!;
   const turnstile=()=> (window as any).turnstile;
   function showCaptchaStatus(de:string,en:string){captchaStatus.textContent=T(de,en);captchaStatus.hidden=false;}
   function applyMode(){
@@ -165,12 +167,13 @@ import { choices, terms } from '../data/waiver';
     const captchaPreview=document.querySelector<HTMLElement>('#captcha-preview')!;
     previewBanner.hidden=mode==='live';captchaPreview.hidden=mode!=='preview';captchaContainer.hidden=mode!=='test'&&mode!=='live';
     const blocked=mode==='pending'||mode==='unavailable';
-    document.querySelector<HTMLFieldSetElement>('#preview-fields')!.disabled=blocked;
+    document.querySelector<HTMLFieldSetElement>('#preview-fields')!.disabled=blocked||busy;
+    root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(button=>button.disabled=busy);
     if(mode==='pending') previewBanner.textContent=T('Formular wird geladen. Bitte warte einen Moment.','Loading the form. Please wait a moment.');
     if(mode==='unavailable') previewBanner.textContent=T('Das Formular ist derzeit nicht verfügbar. Bitte lade die Seite erneut oder melde dich vor Ort bei unserem Team. Es wurde nichts übermittelt.','The form is currently unavailable. Please reload or ask our team at the gym. Nothing has been submitted.');
     if(mode==='test') {previewBanner.textContent=T('TESTBETRIEB – bitte ausschließlich erfundene Testdaten verwenden. Es wird keine E-Mail versendet und keine echte Anmeldung gespeichert.','TEST MODE – use synthetic test data only. No email is sent and no actual registration is stored.');}
     submitButton.textContent=sent?T('Gesendet','Submitted'):mode==='preview'?T('Testformular prüfen','Check test form'):mode==='test'?T('Test-Erklärung senden','Submit test declaration'):T('Teilnahmeerklärung absenden','Submit participation declaration');
-    submitButton.disabled=blocked||busy||sent||uncertain;
+    submitButton.disabled=blocked||busy||sent||uncertain;receiptButton.hidden=!uncertain||sent;receiptButton.disabled=busy;
   }
   function renderCaptcha(){
     const api=turnstile();if(!api||(mode!=='test'&&mode!=='live')||!siteKey)return;
@@ -258,6 +261,7 @@ import { choices, terms } from '../data/waiver';
   phone.addEventListener('blur',()=>validatePhone(true));
   country.addEventListener('change',()=>validatePhone(true));
   function showSuccess(){
+    errors.hidden=true;receiptButton.hidden=true;
     if(mode==='test'){
       for(const id of ['sent-title','success-title']){const el=document.getElementById(id)!;el.dataset.de='Test erfolgreich';el.dataset.en='Test successful';el.textContent=T(el.dataset.de,el.dataset.en);}
       for(const id of ['sent-copy','success-copy']){const el=document.getElementById(id)!;el.dataset.de='Keine E-Mail versendet und keine Anmeldung gespeichert.';el.dataset.en='No email sent and no registration stored.';el.textContent=T(el.dataset.de,el.dataset.en);}
@@ -267,10 +271,27 @@ import { choices, terms } from '../data/waiver';
     form.hidden=true;sentPanel.hidden=false;sentPanel.focus();sentPanel.scrollIntoView({block:'center'});
     if(typeof successDialog.showModal==='function'&&!successDialog.open){successDialog.showModal();}
   }
+  function uncertainNotice(){
+    uncertain=true;errors.textContent=T('Der Versandstatus konnte noch nicht eindeutig bestätigt werden. Bitte prüfe den Status erneut oder zeige unserem Team diese Vorgangs-ID. Nicht erneut absenden: ','Submission status could not yet be confirmed. Check the status again or show our team this ID. Do not resubmit: ')+submissionId;errors.hidden=false;errors.focus();
+  }
+  async function checkReceipt(attempts=3){
+    if(mode!=='live'||!submissionId||!receiptKey)return false;
+    for(let i=0;i<attempts;i++){
+      const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),6000);
+      try{
+        const res=await fetch(googleEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},cache:'no-store',credentials:'omit',redirect:'follow',signal:controller.signal,body:JSON.stringify({action:'receipt_status',id:submissionId,receiptKey})});
+        const receipt=await res.json();
+        if(res.ok&&receipt.ok===true&&receipt.status==='sent'&&receipt.id===submissionId){sent=true;uncertain=false;showSuccess();return true;}
+      }catch{}finally{clearTimeout(timeout);}
+      if(i+1<attempts)await new Promise(resolve=>setTimeout(resolve,900));
+    }
+    return false;
+  }
+  receiptButton.addEventListener('click',async()=>{if(busy||sent||!uncertain)return;busy=true;applyMode();try{if(!await checkReceipt(2))uncertainNotice();}finally{busy=false;applyMode();}});
   function nextWaiver(){
     if(!sent||busy)return;
     if(successDialog.open)successDialog.close();
-    sent=false;uncertain=false;submissionId='';captchaToken='';
+    sent=false;uncertain=false;submissionId='';receiptKey='';captchaToken='';
     form.reset();clearSignature();dependent();country.value='DE';
     Array.from(form.elements).forEach(el=>{(el as HTMLInputElement).setCustomValidity?.('');el.removeAttribute('aria-invalid');});
     document.querySelector('#phone-hint')!.textContent=T('Wähle die Ländervorwahl oder gib eine internationale Nummer ein.','Select the country code or enter an international number.');
@@ -295,9 +316,9 @@ import { choices, terms } from '../data/waiver';
     if(!signed||!strokes.length||active!==null){errors.textContent=T('Bitte füge deine Unterschrift hinzu.','Please add your signature.');errors.hidden=false;errors.focus();return;}
     if(mode!=='preview'){
       if(!captchaToken){errors.textContent=T('Bitte warte auf die Sicherheitsprüfung. Deine Angaben bleiben erhalten.','Please wait for the security check. Your entries are retained.');errors.hidden=false;errors.focus();return;}
-      if(!submissionId)submissionId=crypto.randomUUID();
+      if(!submissionId){submissionId=crypto.randomUUID();receiptKey=crypto.randomUUID();}
       busy=true;applyMode();const originalToken=captchaToken;
-      const payload:Record<string,unknown>={id:submissionId,termsVersion:version,lang,phone:normalizedPhone()!.number,strokes,token:originalToken};
+      const payload:Record<string,unknown>={id:submissionId,receiptKey,termsVersion:version,lang,phone:normalizedPhone()!.number,strokes,token:originalToken};
       for(const field of ['location','sport','source','referral'])payload[field]=select(field).value;
       for(const field of ['firstName','lastName','birthDate','email','street','houseNumber','zip','city','guardianFirst','guardianLast','otherSource','referrerName','hp'])payload[field]=input(field).value;
       for(const field of ['accepted','privacy','guardianAuthority'])payload[field]=input(field).checked;
@@ -306,8 +327,8 @@ import { choices, terms } from '../data/waiver';
         const answer=await res.json();
         if(res.ok&&answer.ok===true&&answer.id===submissionId&&(mode==='live'?answer.test!==true:answer.test===true)){
           sent=true;showSuccess();
-        }else if(['mail_uncertain','archive_uncertain','in_progress'].includes(answer.code)){
-          uncertain=true;errors.textContent=T('Der Versandstatus ist unklar. Bitte zeige unserem Team diese Vorgangs-ID, statt erneut abzusenden: ','Delivery status is uncertain. Please show our team this ID instead of resubmitting: ')+submissionId;errors.hidden=false;errors.focus();
+        }else if(['mail_uncertain','archive_uncertain','in_progress','id_conflict','bad_request'].includes(answer.code)){
+          if(!await checkReceipt())uncertainNotice();
         }else{
           const code = typeof answer.code==='string' ? answer.code : '';
           const messages:Record<string,[string,string]> = {
@@ -328,10 +349,11 @@ import { choices, terms } from '../data/waiver';
             bad_request:['Die Erklärung konnte technisch nicht verarbeitet werden. Bitte wende dich an unser Team.','The declaration could not be processed. Please ask our team.'],
             quota:['Die Übermittlung ist derzeit nicht verfügbar. Bitte wende dich an unser Team.','Submission is currently unavailable. Please ask our team.']
           };
-          const message=messages[code]||['Die Erklärung wurde nicht übermittelt. Bitte wende dich mit der Vorgangs-ID an unser Team.','The declaration was not submitted. Please contact our team with the reference ID.'];
-          errors.textContent=T(message[0],message[1])+' ('+T('Fehlercode','Error code')+': '+(Object.prototype.hasOwnProperty.call(messages,code)?code:'unknown')+'; ID: '+submissionId+')';errors.hidden=false;errors.focus();
+          if(Object.prototype.hasOwnProperty.call(messages,code)){
+            const message=messages[code];errors.textContent=T(message[0],message[1])+' ('+T('Fehlercode','Error code')+': '+code+'; ID: '+submissionId+')';errors.hidden=false;errors.focus();
+          }else if(!await checkReceipt())uncertainNotice();
         }
-      }catch{uncertain=true;errors.textContent=T('Die Verbindung wurde unterbrochen. Bitte frage unser Team, ob dieser Vorgang eingegangen ist: ','Connection interrupted. Please ask our team whether this submission arrived: ')+submissionId;errors.hidden=false;errors.focus();}
+      }catch{if(!sent&&!await checkReceipt())uncertainNotice();}
       finally{captchaToken='';if(!sent&&!uncertain&&widgetId!==undefined)turnstile()?.reset(widgetId);busy=false;applyMode();}
       return;
     }
