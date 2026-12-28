@@ -78,7 +78,7 @@ const FORM_VERSION='2026-12-22-draft-1', LAYOUT_VERSION='2026-12-22-contract-lay
 const SITEVERIFY='https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const DUMMY_SITE='1x00000000000000000000AA', DUMMY_SECRET='1x0000000000000000000000000000000AA';
 const REAL_HOSTS=['elementsjiujitsu.de','www.elementsjiujitsu.de'];
-const ALLOWED_KEYS=['id','termsVersion','lang','phone','strokes','token','location','sport','source','referral','firstName','lastName','birthDate','email','street','houseNumber','zip','city','guardianFirst','guardianLast','otherSource','referrerName','hp','accepted','privacy','guardianAuthority'];
+const ALLOWED_KEYS=['id','termsVersion','lang','phone','strokes','token','receiptKey','location','sport','source','referral','firstName','lastName','birthDate','email','street','houseNumber','zip','city','guardianFirst','guardianLast','otherSource','referrerName','hp','accepted','privacy','guardianAuthority'];
 const LEDGER='waiver:id:', MAX_REQUEST=90000;
 function fail_(code){const e=new Error(code);e.waiverCode=code;throw e;}
 function json_(v){return ContentService.createTextOutput(JSON.stringify(v)).setMimeType(ContentService.MimeType.JSON);}
@@ -110,6 +110,8 @@ function validate_(d,today){
  const phone=str_(d.phone,20);if(!/^\+[1-9]\d{6,14}$/.test(phone)||!WaiverPhone.isPossiblePhoneNumber(phone))fail_('invalid_phone');
  if(minor&&d.guardianAuthority!==true)fail_('guardian_required');
  const token=str_(d.token,2048);
+ const receiptKey=Object.prototype.hasOwnProperty.call(d,'receiptKey')?str_(d.receiptKey,36):'';
+ if(receiptKey&&!uuid_(receiptKey))fail_('invalid_fields');
  // Accept already-open legacy forms with a combined address, while requiring a
  // separate house number on all new forms. Preserve the normalized address for PDFs and idempotency.
  let streetName,houseNumber,street;
@@ -130,7 +132,7 @@ function validate_(d,today){
   guardianFirst:minor?str_(d.guardianFirst,80):'',guardianLast:minor?str_(d.guardianLast,80):'',
   other:d.source==='other'?str_(d.otherSource,150,true):'',referrer:d.referral==='yes'?str_(d.referrerName,160):'',strokes:validateStrokes_(d.strokes)};
  // These helper fields are intentionally excluded from the existing idempotency hash.
- Object.defineProperties(validated,{streetName:{value:streetName},houseNumber:{value:houseNumber}});
+ Object.defineProperties(validated,{streetName:{value:streetName},houseNumber:{value:houseNumber},receiptKey:{value:receiptKey}});
  return validated;
 }
 // Public test deployment only accepts one adult and one minor synthetic fixture; never sends or stores.
@@ -156,18 +158,31 @@ function verifyCaptcha_(d,mode,p){
  if(mode==='live'&&(!REAL_HOSTS.includes(result.hostname)||result.action!=='waiver'))fail_('captcha_invalid');
 }
 function hash_(d){const c=Object.assign({},d);delete c.token;return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,JSON.stringify(c),Utilities.Charset.UTF_8).map(x=>(x&255).toString(16).padStart(2,'0')).join('');}
-function state_(p,id,hash,status,fileId){p.setProperty(LEDGER+id,JSON.stringify({hash,status,at:Date.now(),fileId:fileId||null}));}
+function uuid_(v){return typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(v);}
+function receiptHash_(key){return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,key,Utilities.Charset.UTF_8).map(x=>(x&255).toString(16).padStart(2,'0')).join('');}
+function receiptStatus_(p,data){
+ if(Object.keys(data).length!==3||!uuid_(data.id)||!uuid_(data.receiptKey))return {ok:false,status:'unconfirmed'};
+ const rec=p.getProperty(LEDGER+data.id.toLowerCase());
+ if(!rec)return {ok:false,status:'unconfirmed'};
+ const row=JSON.parse(rec);
+ if(!row.receiptHash||row.receiptHash!==receiptHash_(data.receiptKey))return {ok:false,status:'unconfirmed'};
+ return row.status==='sent'?{ok:true,id:data.id,status:'sent'}:{ok:false,status:'unconfirmed'};
+}
+function state_(p,id,hash,status,fileId,receiptHash){
+ const prior=p.getProperty(LEDGER+id),prev=prior?JSON.parse(prior):{};
+ p.setProperty(LEDGER+id,JSON.stringify({hash,status,at:Date.now(),fileId:fileId||prev.fileId||null,receiptHash:receiptHash||prev.receiptHash||null}));
+}
 // Reserve a unique submission BEFORE any side effects. Keep a 14d idempotency ledger.
 // Refuse to retry an ambiguous archive or mail attempt; the team investigates by UUID.
-function reserve_(p,id,hash){
+function reserve_(p,id,hash,receiptHash){
  const lock=LockService.getScriptLock();if(!lock.tryLock(5000))return 'in_progress';
  try{
   const all=p.getProperties(),key=LEDGER+id,current=all[key];
-  if(current){const r=JSON.parse(current);if(r.hash!==hash)return 'id_conflict';return r.status==='sent'?'duplicate':r.status==='failed_before_archive'?'retry_allowed':'in_progress';}
+  if(current){const r=JSON.parse(current);if(r.hash!==hash||(receiptHash&&r.receiptHash!==receiptHash))return 'id_conflict';return r.status==='sent'?'duplicate':r.status==='failed_before_archive'?'retry_allowed':'in_progress';}
   const now=Date.now(),cut=now-14*86400000,today=now-86400000;let lastDay=0,total=0;
   Object.keys(all).filter(k=>k.startsWith(LEDGER)).forEach(k=>{const r=JSON.parse(all[k]);if(r.at<cut){p.deleteProperty(k);}else{total++;if(r.at>today)lastDay++;}});
   if(lastDay>=70||total>=1400)return 'quota';
-  state_(p,id,hash,'reserved');return 'reserved';
+  state_(p,id,hash,'reserved',null,receiptHash);return 'reserved';
  }finally{lock.releaseLock();}
 }
 function folderCheck_(p){
@@ -213,15 +228,20 @@ function doPost(e){
   const raw=e&&e.postData&&e.postData.contents;if(!raw||raw.length>MAX_REQUEST)return json_({ok:false,code:'bad_request'});
   const data=JSON.parse(raw);
   if(data&&data.action==='probe'&&Object.keys(data).length===1)return json_({ok:true,mode:cfg.mode});
+  if(data&&data.action==='receipt_status'&&cfg.mode==='live')return json_(receiptStatus_(p,data));
   const d=validate_(data,Utilities.formatDate(new Date(),'Europe/Berlin','yyyy-MM-dd'));
   if(cfg.mode==='test'){if(!synthetic_(d))fail_('synthetic_only');verifyCaptcha_(d,cfg.mode,p);const lock=LockService.getScriptLock();if(!lock.tryLock(5000))fail_('busy');try{const hour=String(Math.floor(Date.now()/3600000)),count=Number(p.getProperty('WAIVER_TEST_COUNT')||0);if(p.getProperty('WAIVER_TEST_HOUR')!==hour)p.setProperties({WAIVER_TEST_HOUR:hour,WAIVER_TEST_COUNT:'1'});else{if(count>=20)fail_('quota');p.setProperty('WAIVER_TEST_COUNT',String(count+1));}}finally{lock.releaseLock();}const signature=signaturePng_(d.strokes),stamp=Utilities.formatDate(new Date(),'Europe/Berlin','dd.MM.yyyy HH:mm:ss z (XXX)'),pdf=makePdf_(fields_(d),WAIVER_TERMS[d.lang],signature,stamp,d.id,d.lang,true);if(pdf.getBytes().length<1000)fail_('pdf_failed');return json_({ok:true,id:d.id,test:true,pdfBytes:pdf.getBytes().length,mailSent:false,archived:false});}
   const h=hash_(d);
   verifyCaptcha_(d,cfg.mode,p);
-  const reservation=reserve_(p,d.id,h);
+  const reservation=reserve_(p,d.id,h,d.receiptKey?receiptHash_(d.receiptKey):null);
   if(reservation==='duplicate')return json_({ok:true,id:d.id,duplicate:true});
   if(reservation!=='reserved')return json_({ok:false,code:reservation==='retry_allowed'?'in_progress':reservation,id:d.id});
   try{return json_(archiveAndMail_(p,d,h));}
-  catch(err){state_(p,d.id,h,'failed_before_archive');return json_({ok:false,code:'in_progress',id:d.id});}
+  catch(err){
+   // Preserve the last durable state if a side effect may already have occurred.
+   try{const row=JSON.parse(p.getProperty(LEDGER+d.id)||'{}');if(row.status==='sent')return json_({ok:true,id:d.id});if(row.status==='reserved')state_(p,d.id,h,'failed_before_archive');}catch(ignore){}
+   return json_({ok:false,code:'in_progress',id:d.id});
+  }
  }catch(err){return json_({ok:false,code:err.waiverCode||'bad_request'});}
 }
 function createPrivateArchiveFolder(){
