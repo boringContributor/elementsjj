@@ -21,8 +21,400 @@ const WAIVER_TERMS = {
   ['Liability', 'The organiser’s liability is unlimited in cases of intent or gross negligence and in cases of culpable injury to life, body or health. Where an essential contractual obligation is breached through slight negligence, liability for other losses is limited to the foreseeable loss typical of the contract. Otherwise, liability for other losses caused by slight negligence is excluded to the extent permitted by law. Mandatory statutory liability remains unaffected. Any contributory negligence by the participant is governed by statutory provisions.'],
   ['Minors', 'For participants under the age of 18, the declaration must be made by a person authorised to act as their legal representative. That person confirms their authority and consents to the child taking part in training.'],
   ['Confirmation', 'By signing, I confirm that I have read, understood and accepted the participation terms and liability notices.'],
- ]
+ ],
+ fr: [
+  [
+    "Participation et risques propres à la pratique sportive",
+    "Le participant est conscient que les entraînements proposés d’arts martiaux, de self-défense et de fitness comportent des risques de blessures inhérents à ces activités. Ils comprennent notamment le contact physique, les techniques de frappe avec les poings et les pieds, les projections, les chutes, les clés articulaires et les étranglements, le sparring ainsi que les efforts physiques. Même lorsque l’entraînement se déroule correctement, les blessures ne peuvent être totalement exclues."
+  ],
+  [
+    "Obligations des participants",
+    "Les consignes de sécurité et d’entraînement des entraîneurs doivent être respectées. Les techniques doivent être exécutées de manière contrôlée, en tenant compte des partenaires d’entraînement. L’exercice doit cesser immédiatement lorsqu’un partenaire tape ou donne un autre signal clair d’arrêt. Lors du sparring, les règles d’intensité et de sécurité prescrites doivent être respectées. Les bijoux et objets susceptibles de provoquer des blessures doivent être retirés avant l’entraînement. Les locaux et le matériel d’entraînement doivent être utilisés avec soin. Les dommages et les situations dangereuses doivent être immédiatement signalés à l’entraîneur."
+  ],
+  [
+    "Santé et responsabilité personnelle",
+    "Les participants doivent tenir compte, sous leur propre responsabilité, de leurs capacités physiques. En cas de doute concernant leur santé, ils doivent demander un avis médical avant de participer. En cas de douleur, de malaise ou d’effort excessif, l’entraînement doit être interrompu."
+  ],
+  [
+    "Responsabilité",
+    "La responsabilité de l’organisateur est illimitée en cas de faute intentionnelle ou de négligence grave, ainsi qu’en cas d’atteinte fautive à la vie, à l’intégrité physique ou à la santé. En cas de manquement par négligence légère à une obligation contractuelle essentielle, la responsabilité pour les autres dommages est limitée au dommage prévisible et typique du contrat. Pour le reste, la responsabilité pour les autres dommages causés par négligence légère est exclue dans la mesure permise par la loi. Les dispositions légales impératives en matière de responsabilité ne sont pas affectées. Une éventuelle faute contributive du participant est régie par les dispositions légales."
+  ],
+  [
+    "Mineurs",
+    "Pour les participants mineurs, la déclaration doit être faite par une personne habilitée à les représenter légalement. Cette personne confirme son habilitation et consent à la participation de l’enfant à l’entraînement."
+  ],
+  [
+    "Confirmation",
+    "Par ma signature, je confirme avoir lu, compris et accepté les conditions de participation et les informations relatives à la responsabilité."
+  ]
+],
+ es: [
+  [
+    "Participación y riesgos propios del deporte",
+    "El participante es consciente de que los entrenamientos ofrecidos de artes marciales, defensa personal y fitness conllevan riesgos de lesiones inherentes a estas actividades. Entre ellos se incluyen, en particular, el contacto físico, las técnicas de golpes de puño y patadas, las proyecciones, las caídas, las llaves articulares y los estrangulamientos, el sparring y el esfuerzo físico. Incluso cuando el entrenamiento se realiza correctamente, no se puede descartar por completo la posibilidad de lesiones."
+  ],
+  [
+    "Obligaciones de los participantes",
+    "Deben seguirse las instrucciones de seguridad y entrenamiento de los entrenadores. Las técnicas deben ejecutarse de forma controlada y teniendo en cuenta a los compañeros de entrenamiento. Cuando un compañero dé golpecitos en señal de rendición o cualquier otra señal clara de parada, el ejercicio debe finalizar inmediatamente. Durante el sparring deben respetarse las normas de intensidad y seguridad establecidas. Antes del entrenamiento deben retirarse las joyas y los objetos que puedan causar lesiones. Las instalaciones y el material de entrenamiento deben tratarse con cuidado. Los daños y las situaciones peligrosas deben comunicarse inmediatamente al entrenador."
+  ],
+  [
+    "Salud y responsabilidad personal",
+    "Los participantes deben tener en cuenta, bajo su propia responsabilidad, su capacidad física. En caso de dudas sobre su salud, deben solicitar asesoramiento médico antes de participar. En caso de dolor, malestar o esfuerzo excesivo, debe interrumpirse el entrenamiento."
+  ],
+  [
+    "Responsabilidad",
+    "La responsabilidad del organizador es ilimitada en caso de dolo o negligencia grave, así como en caso de lesión culpable de la vida, la integridad física o la salud. Si se incumple una obligación contractual esencial por negligencia leve, la responsabilidad por los demás daños se limita al daño previsible y típico del contrato. Por lo demás, se excluye la responsabilidad por los demás daños causados por negligencia leve en la medida en que la ley lo permita. Las disposiciones legales imperativas en materia de responsabilidad no se ven afectadas. Cualquier posible concurrencia de culpa del participante se rige por las disposiciones legales."
+  ],
+  [
+    "Menores de edad",
+    "En el caso de participantes menores de edad, la declaración debe realizarla una persona facultada para representarlos legalmente. Dicha persona confirma su facultad de representación y consiente la participación del menor en el entrenamiento."
+  ],
+  [
+    "Confirmación",
+    "Con mi firma confirmo que he leído, comprendido y aceptado las condiciones de participación y los avisos sobre responsabilidad."
+  ]
+],
+ pt: [
+  [
+    "Participação e riscos inerentes à prática desportiva",
+    "O participante está ciente de que os treinos de artes marciais, defesa pessoal e fitness oferecidos envolvem riscos de lesão inerentes a estas atividades. Incluem, em particular, o contacto físico, técnicas de golpes de mão e de pé, projeções, quedas, chaves articulares e estrangulamentos, sparring e esforço físico. Mesmo quando o treino é realizado corretamente, não é possível excluir completamente a ocorrência de lesões."
+  ],
+  [
+    "Deveres dos participantes",
+    "Devem ser respeitadas as instruções de segurança e treino dos treinadores. As técnicas devem ser executadas de forma controlada e tendo em consideração os parceiros de treino. O exercício deve terminar imediatamente quando um parceiro bate em sinal de desistência ou dá outro sinal claro de paragem. Durante o sparring devem respeitar-se as regras de intensidade e segurança estabelecidas. Antes do treino devem ser retiradas joias e objetos suscetíveis de causar lesões. As instalações e o material de treino devem ser utilizados com cuidado. Os danos e as situações perigosas devem ser comunicados imediatamente ao treinador."
+  ],
+  [
+    "Saúde e responsabilidade pessoal",
+    "Os participantes devem ter em conta, sob a sua própria responsabilidade, a sua capacidade física. Em caso de dúvidas quanto à saúde, devem procurar aconselhamento médico antes de participar. Em caso de dor, indisposição ou esforço excessivo, o treino deve ser interrompido."
+  ],
+  [
+    "Responsabilidade",
+    "A responsabilidade do organizador é ilimitada em caso de dolo ou negligência grave, bem como em caso de lesão culposa da vida, da integridade física ou da saúde. No caso de incumprimento, por negligência leve, de uma obrigação contratual essencial, a responsabilidade pelos restantes danos limita-se ao dano previsível e típico do contrato. Nos restantes casos, a responsabilidade por outros danos causados por negligência leve é excluída na medida em que a lei o permita. As disposições legais imperativas de responsabilidade não são afetadas. A eventual concorrência de culpa do participante rege-se pelas disposições legais."
+  ],
+  [
+    "Menores de idade",
+    "No caso de participantes menores de idade, a declaração deve ser prestada por uma pessoa com poderes para os representar legalmente. Essa pessoa confirma a sua legitimidade e consente na participação da criança no treino."
+  ],
+  [
+    "Confirmação",
+    "Com a minha assinatura, confirmo que li, compreendi e aceito as condições de participação e as informações sobre responsabilidade."
+  ]
+],
+ ru: [
+  [
+    "Участие и риски, присущие спортивной деятельности",
+    "Участник осознаёт, что предлагаемые тренировки по единоборствам, самообороне и фитнесу связаны с риском травм, присущим этим видам деятельности. К ним, в частности, относятся физический контакт, удары руками и ногами, броски, падения, болевые и удушающие приёмы, спарринги и физические нагрузки. Даже при надлежащем проведении тренировок полностью исключить травмы невозможно."
+  ],
+  [
+    "Обязанности участников",
+    "Необходимо соблюдать указания тренеров по безопасности и тренировкам. Приёмы следует выполнять контролируемо и с учётом интересов партнёров по тренировке. При постукивании в знак сдачи или ином чётком сигнале остановки упражнение необходимо немедленно прекратить. Во время спарринга необходимо соблюдать установленные правила интенсивности и безопасности. Перед тренировкой следует снять украшения и предметы, которые могут привести к травмам. Помещения и тренировочный инвентарь необходимо использовать бережно. О повреждениях и опасных ситуациях следует немедленно сообщать тренеру."
+  ],
+  [
+    "Здоровье и личная ответственность",
+    "Участники должны самостоятельно и ответственно учитывать свои физические возможности. При сомнениях в состоянии здоровья необходимо до участия получить медицинскую консультацию. При боли, недомогании или чрезмерной нагрузке тренировку необходимо прервать."
+  ],
+  [
+    "Ответственность",
+    "Организатор несёт неограниченную ответственность в случае умысла или грубой неосторожности, а также при виновном причинении вреда жизни, телесной неприкосновенности или здоровью. При нарушении существенных договорных обязательств вследствие лёгкой неосторожности ответственность за прочий ущерб ограничивается предвидимым, типичным для договора ущербом. В остальных случаях ответственность за прочий ущерб, причинённый лёгкой неосторожностью, исключается в той мере, в какой это допускается законом. Императивные положения законодательства об ответственности остаются в силе. Возможная сопричинная вина участника определяется в соответствии с законодательством."
+  ],
+  [
+    "Несовершеннолетние",
+    "В отношении несовершеннолетних участников заявление должно быть сделано лицом, уполномоченным представлять их на законных основаниях. Это лицо подтверждает свои полномочия и даёт согласие на участие ребёнка в тренировке."
+  ],
+  [
+    "Подтверждение",
+    "Своей подписью я подтверждаю, что прочитал(а), понял(а) и принимаю условия участия и положения об ответственности."
+  ]
+],
+ ar: [
+  [
+    "المشاركة والمخاطر الملازمة للرياضة",
+    "يدرك المشارك أن تدريبات الفنون القتالية والدفاع عن النفس واللياقة البدنية المقدمة تنطوي على مخاطر إصابات ملازمة لهذه الأنشطة. وتشمل على وجه الخصوص الاحتكاك الجسدي وتقنيات اللكم والركل والرمي والسقوط وتقنيات إخضاع المفاصل والخنق والنزال التدريبي والجهد البدني. ولا يمكن استبعاد الإصابات تماماً حتى عند إجراء التدريب بصورة سليمة."
+  ],
+  [
+    "واجبات المشاركين",
+    "يجب اتباع تعليمات المدربين المتعلقة بالسلامة والتدريب. ويجب تنفيذ التقنيات بصورة منضبطة مع مراعاة شركاء التدريب. ويجب إيقاف التمرين فوراً عندما ينقر الشريك إشارةً للاستسلام أو يعطي إشارة واضحة أخرى للتوقف. وأثناء النزال التدريبي يجب الالتزام بقواعد الشدة والسلامة المحددة. ويجب إزالة المجوهرات والأشياء التي قد تسبب إصابات قبل التدريب. كما يجب التعامل بعناية مع المرافق ومعدات التدريب، وإبلاغ المدرب فوراً عن الأضرار والمواقف الخطرة."
+  ],
+  [
+    "الصحة والمسؤولية الشخصية",
+    "ينبغي للمشاركين مراعاة قدراتهم البدنية على مسؤوليتهم الشخصية. وعند وجود شكوك تتعلق بالصحة يجب طلب المشورة الطبية قبل المشاركة. وفي حال الشعور بالألم أو التوعك أو الإجهاد المفرط يجب إيقاف التدريب."
+  ],
+  [
+    "المسؤولية القانونية",
+    "يتحمل المنظم مسؤولية غير محدودة في حالات العمد أو الإهمال الجسيم، وكذلك في حالات المساس بالحياة أو السلامة الجسدية أو الصحة الناجم عن خطأ. وفي حال الإخلال بالتزامات تعاقدية جوهرية بسبب الإهمال البسيط، تقتصر المسؤولية عن الأضرار الأخرى على الضرر المتوقع والمألوف لهذا النوع من العقود. وفي غير ذلك تُستبعد المسؤولية عن الأضرار الأخرى الناجمة عن الإهمال البسيط بالقدر الذي يسمح به القانون. وتظل الأحكام القانونية الآمرة المتعلقة بالمسؤولية دون مساس. ويخضع أي خطأ مساهم من جانب المشارك للأحكام القانونية."
+  ],
+  [
+    "القاصرون",
+    "بالنسبة للمشاركين القاصرين، يجب تقديم الإقرار من جانب شخص مخول بتمثيلهم قانونياً. ويؤكد هذا الشخص صلاحيته للتمثيل ويوافق على مشاركة الطفل في التدريب."
+  ],
+  [
+    "التأكيد",
+    "أؤكد بتوقيعي أنني قرأت وفهمت وأقبل شروط المشاركة وإشعارات المسؤولية."
+  ]
+]
 };
+const WAIVER_TRANSLATIONS = {
+  "fr": {
+    "AT ELEMENTS JIU JITSU": "CHEZ ELEMENTS JIU JITSU",
+    "Accepted": "Accepté",
+    "Acknowledged": "Pris connaissance",
+    "Address": "Adresse",
+    "Authority and participation": "Pouvoir de représentation et participation",
+    "Confirmed": "Confirmé",
+    "Date of birth": "Date de naissance",
+    "Discovered in person": "Découvert sur place",
+    "Electronically submitted at": "Enregistré électroniquement le",
+    "Email": "Adresse e-mail",
+    "Fitness": "Fitness",
+    "How you heard about us": "Origine de la découverte",
+    "Kids BJJ": "BJJ enfants",
+    "Kids Muay Thai": "Muay-thaï enfants",
+    "Kids’ birthday party": "Anniversaire d’enfants",
+    "Language": "Langue",
+    "Legal representative": "Représentant légal",
+    "Location": "Site",
+    "Mixed Martial Arts": "Arts martiaux mixtes",
+    "Muay Thai": "Muay-thaï",
+    "No": "Non",
+    "Online advertising": "Publicité en ligne",
+    "Other": "Autre",
+    "PARTICIPATION DECLARATION": "DÉCLARATION DE PARTICIPATION",
+    "PARTICIPATION TERMS AND LIABILITY NOTICES": "CONDITIONS DE PARTICIPATION ET INFORMATIONS SUR LA RESPONSABILITÉ",
+    "Participant": "Participant",
+    "Participation terms": "Conditions de participation",
+    "Personal recommendation": "Recommandation personnelle",
+    "Personally referred": "Recommandé personnellement",
+    "Phone": "Téléphone",
+    "Prefer not to say": "Préfère ne pas répondre",
+    "Privacy notice": "Information sur la confidentialité",
+    "Referring member": "Membre ayant recommandé",
+    "Signature": "Signature",
+    "Signature – participant / legal representative": "Signature – participant / représentant légal",
+    "Sport": "Discipline",
+    "Submission ID": "Identifiant de l’envoi",
+    "TEST DOCUMENT – NOT VALID": "DOCUMENT DE TEST – NON VALABLE",
+    "Terms version": "Version du texte",
+    "Yes": "Oui",
+    "Brazilian Jiu Jitsu": "Brazilian Jiu Jitsu",
+    "Grappling": "Grappling",
+    "Google / Google Maps": "Google / Google Maps",
+    "Instagram": "Instagram",
+    "Facebook": "Facebook",
+    "Regensburg": "Regensburg",
+    "Kelheim": "Kelheim",
+    "Open Mat": "Open Mat"
+  },
+  "es": {
+    "AT ELEMENTS JIU JITSU": "EN ELEMENTS JIU JITSU",
+    "Accepted": "Aceptadas",
+    "Acknowledged": "Leído",
+    "Address": "Dirección",
+    "Authority and participation": "Facultad de representación y participación",
+    "Confirmed": "Confirmado",
+    "Date of birth": "Fecha de nacimiento",
+    "Discovered in person": "Nos encontraste en persona",
+    "Electronically submitted at": "Registrado electrónicamente el",
+    "Email": "Correo electrónico",
+    "Fitness": "Fitness",
+    "How you heard about us": "¿Cómo nos conociste?",
+    "Kids BJJ": "BJJ infantil",
+    "Kids Muay Thai": "Muay Thai infantil",
+    "Kids’ birthday party": "Fiesta de cumpleaños infantil",
+    "Language": "Idioma",
+    "Legal representative": "Representante legal",
+    "Location": "Centro",
+    "Mixed Martial Arts": "Artes marciales mixtas",
+    "Muay Thai": "Muay Thai",
+    "No": "No",
+    "Online advertising": "Publicidad en línea",
+    "Other": "Otro",
+    "PARTICIPATION DECLARATION": "DECLARACIÓN DE PARTICIPACIÓN",
+    "PARTICIPATION TERMS AND LIABILITY NOTICES": "CONDICIONES DE PARTICIPACIÓN Y AVISOS SOBRE RESPONSABILIDAD",
+    "Participant": "Participante",
+    "Participation terms": "Condiciones de participación",
+    "Personal recommendation": "Recomendación personal",
+    "Personally referred": "Recomendación personal",
+    "Phone": "Teléfono",
+    "Prefer not to say": "Prefiero no responder",
+    "Privacy notice": "Aviso de privacidad",
+    "Referring member": "Miembro que recomendó",
+    "Signature": "Firma",
+    "Signature – participant / legal representative": "Firma – participante / representante legal",
+    "Sport": "Deporte",
+    "Submission ID": "ID de envío",
+    "TEST DOCUMENT – NOT VALID": "DOCUMENTO DE PRUEBA – NO VÁLIDO",
+    "Terms version": "Versión de las condiciones",
+    "Yes": "Sí",
+    "Brazilian Jiu Jitsu": "Brazilian Jiu Jitsu",
+    "Grappling": "Grappling",
+    "Google / Google Maps": "Google / Google Maps",
+    "Instagram": "Instagram",
+    "Facebook": "Facebook",
+    "Regensburg": "Regensburg",
+    "Kelheim": "Kelheim",
+    "Open Mat": "Open Mat"
+  },
+  "pt": {
+    "AT ELEMENTS JIU JITSU": "NA ELEMENTS JIU JITSU",
+    "Accepted": "Aceites",
+    "Acknowledged": "Tomado conhecimento",
+    "Address": "Morada",
+    "Authority and participation": "Poder de representação e participação",
+    "Confirmed": "Confirmado",
+    "Date of birth": "Data de nascimento",
+    "Discovered in person": "Descoberta no local",
+    "Electronically submitted at": "Registado eletronicamente em",
+    "Email": "E-mail",
+    "Fitness": "Fitness",
+    "How you heard about us": "Como nos conheceste",
+    "Kids BJJ": "BJJ infantil",
+    "Kids Muay Thai": "Muay Thai infantil",
+    "Kids’ birthday party": "Festa de aniversário infantil",
+    "Language": "Idioma",
+    "Legal representative": "Representante legal",
+    "Location": "Local",
+    "Mixed Martial Arts": "Artes marciais mistas",
+    "Muay Thai": "Muay Thai",
+    "No": "Não",
+    "Online advertising": "Publicidade online",
+    "Other": "Outro",
+    "PARTICIPATION DECLARATION": "DECLARAÇÃO DE PARTICIPAÇÃO",
+    "PARTICIPATION TERMS AND LIABILITY NOTICES": "CONDIÇÕES DE PARTICIPAÇÃO E INFORMAÇÕES SOBRE RESPONSABILIDADE",
+    "Participant": "Participante",
+    "Participation terms": "Condições de participação",
+    "Personal recommendation": "Recomendação pessoal",
+    "Personally referred": "Recomendação pessoal",
+    "Phone": "Telefone",
+    "Prefer not to say": "Prefiro não responder",
+    "Privacy notice": "Aviso de privacidade",
+    "Referring member": "Membro que recomendou",
+    "Signature": "Assinatura",
+    "Signature – participant / legal representative": "Assinatura – participante / representante legal",
+    "Sport": "Modalidade",
+    "Submission ID": "ID do envio",
+    "TEST DOCUMENT – NOT VALID": "DOCUMENTO DE TESTE – INVÁLIDO",
+    "Terms version": "Versão das condições",
+    "Yes": "Sim",
+    "Brazilian Jiu Jitsu": "Brazilian Jiu Jitsu",
+    "Grappling": "Grappling",
+    "Google / Google Maps": "Google / Google Maps",
+    "Instagram": "Instagram",
+    "Facebook": "Facebook",
+    "Regensburg": "Regensburg",
+    "Kelheim": "Kelheim",
+    "Open Mat": "Open Mat"
+  },
+  "ru": {
+    "AT ELEMENTS JIU JITSU": "В ELEMENTS JIU JITSU",
+    "Accepted": "Принято",
+    "Acknowledged": "Ознакомлен(а)",
+    "Address": "Адрес",
+    "Authority and participation": "Полномочия и согласие на участие",
+    "Confirmed": "Подтверждено",
+    "Date of birth": "Дата рождения",
+    "Discovered in person": "Увидел(а) на месте",
+    "Electronically submitted at": "Отправлено в электронном виде",
+    "Email": "Электронная почта",
+    "Fitness": "Фитнес",
+    "How you heard about us": "Источник информации",
+    "Kids BJJ": "БЖЖ для детей",
+    "Kids Muay Thai": "Муай-тай для детей",
+    "Kids’ birthday party": "Детский день рождения",
+    "Language": "Язык",
+    "Legal representative": "Законный представитель",
+    "Location": "Место тренировок",
+    "Mixed Martial Arts": "Смешанные единоборства",
+    "Muay Thai": "Муай-тай",
+    "No": "Нет",
+    "Online advertising": "Интернет-реклама",
+    "Other": "Другое",
+    "PARTICIPATION DECLARATION": "ЗАЯВЛЕНИЕ ОБ УЧАСТИИ",
+    "PARTICIPATION TERMS AND LIABILITY NOTICES": "УСЛОВИЯ УЧАСТИЯ И ПОЛОЖЕНИЯ ОБ ОТВЕТСТВЕННОСТИ",
+    "Participant": "Участник",
+    "Participation terms": "Условия участия",
+    "Personal recommendation": "Личная рекомендация",
+    "Personally referred": "Личная рекомендация участника",
+    "Phone": "Телефон",
+    "Prefer not to say": "Предпочитаю не отвечать",
+    "Privacy notice": "Уведомление о конфиденциальности",
+    "Referring member": "Рекомендовавший участник",
+    "Signature": "Подпись",
+    "Signature – participant / legal representative": "Подпись — участник / законный представитель",
+    "Sport": "Вид спорта",
+    "Submission ID": "Номер заявления",
+    "TEST DOCUMENT – NOT VALID": "ТЕСТОВЫЙ ДОКУМЕНТ — НЕДЕЙСТВИТЕЛЕН",
+    "Terms version": "Версия условий",
+    "Yes": "Да",
+    "Brazilian Jiu Jitsu": "Бразильское джиу-джитсу",
+    "Grappling": "Грэпплинг",
+    "Google / Google Maps": "Google / Google Maps",
+    "Instagram": "Instagram",
+    "Facebook": "Facebook",
+    "Regensburg": "Regensburg",
+    "Kelheim": "Kelheim",
+    "Open Mat": "Открытая тренировка (Open Mat)"
+  },
+  "ar": {
+    "AT ELEMENTS JIU JITSU": "في ELEMENTS JIU JITSU",
+    "Accepted": "تم القبول",
+    "Acknowledged": "تم الاطلاع",
+    "Address": "العنوان",
+    "Authority and participation": "صلاحية التمثيل والمشاركة",
+    "Confirmed": "تم التأكيد",
+    "Date of birth": "تاريخ الميلاد",
+    "Discovered in person": "التعرف علينا في الموقع",
+    "Electronically submitted at": "تم التسجيل إلكترونياً في",
+    "Email": "البريد الإلكتروني",
+    "Fitness": "اللياقة البدنية",
+    "How you heard about us": "كيف تعرفت علينا",
+    "Kids BJJ": "الجوجيتسو البرازيلي للأطفال",
+    "Kids Muay Thai": "المواي تاي للأطفال",
+    "Kids’ birthday party": "حفلة عيد ميلاد للأطفال",
+    "Language": "اللغة",
+    "Legal representative": "الممثل القانوني",
+    "Location": "موقع التدريب",
+    "Mixed Martial Arts": "الفنون القتالية المختلطة",
+    "Muay Thai": "المواي تاي",
+    "No": "لا",
+    "Online advertising": "إعلان على الإنترنت",
+    "Other": "أخرى",
+    "PARTICIPATION DECLARATION": "إقرار المشاركة",
+    "PARTICIPATION TERMS AND LIABILITY NOTICES": "شروط المشاركة وإشعارات المسؤولية",
+    "Participant": "المشارك",
+    "Participation terms": "شروط المشاركة",
+    "Personal recommendation": "توصية شخصية",
+    "Personally referred": "توصية شخصية من عضو",
+    "Phone": "الهاتف",
+    "Prefer not to say": "أفضل عدم الإجابة",
+    "Privacy notice": "إشعار الخصوصية",
+    "Referring member": "العضو الذي قدّم التوصية",
+    "Signature": "التوقيع",
+    "Signature – participant / legal representative": "التوقيع – المشارك / الممثل القانوني",
+    "Sport": "الرياضة",
+    "Submission ID": "معرّف الإرسال",
+    "TEST DOCUMENT – NOT VALID": "مستند تجريبي – غير صالح",
+    "Terms version": "نسخة الشروط",
+    "Yes": "نعم",
+    "Brazilian Jiu Jitsu": "الجوجيتسو البرازيلي",
+    "Grappling": "المصارعة (Grappling)",
+    "Google / Google Maps": "Google / Google Maps",
+    "Instagram": "Instagram",
+    "Facebook": "Facebook",
+    "Regensburg": "Regensburg",
+    "Kelheim": "Kelheim",
+    "Open Mat": "التدريب المفتوح (Open Mat)"
+  }
+};
+const WAIVER_LANGS = [
+  "de",
+  "en",
+  "fr",
+  "ru",
+  "ar",
+  "es",
+  "pt"
+];
+function localized_(lang,de,en){return lang==='de'?de:lang==='en'?en:(WAIVER_TRANSLATIONS[lang] && WAIVER_TRANSLATIONS[lang][en] || en);}
 const WAIVER_CHOICES = {
  location: [['regensburg','Regensburg','Regensburg'],['kelheim','Kelheim','Kelheim']],
  sport: [['bjj','Brazilian Jiu Jitsu','Brazilian Jiu Jitsu'],['grappling','Grappling','Grappling'],['muaythai','Thaiboxen','Muay Thai'],['mma','Mixed Martial Arts','Mixed Martial Arts'],['kids-bjj','Kids BJJ','Kids BJJ'],['kids-muaythai','Kids Thaiboxen','Kids Muay Thai'],['fitness','Fitness','Fitness'],['birthday','Kindergeburtstag','Kids’ birthday party'],['openmat','Open Mat','Open Mat']],
@@ -33,7 +425,7 @@ const WAIVER_CHOICES = {
 const BRAND_LOGO_JPEG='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';
 function esc_(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fields_(d){
- const L=(de,en)=>d.lang==='en'?en:de, x=c=>c[d.lang==='en'?2:1], fmt=d.birth.split('-').reverse().join('.');
+ const L=(de,en)=>localized_(d.lang,de,en), x=c=>L(c[1],c[2]), fmt=d.birth.split('-').reverse().join('.');
  return [
  [L('Teilnehmer','Participant'),d.first+' '+d.last],[L('Schulort','Location'),x(d.location)],
  [L('Sportart','Sport'),x(d.sport)],[L('Geburtsdatum','Date of birth'),fmt],
@@ -61,14 +453,14 @@ function signaturePng_(strokes){
  return Utilities.base64Encode(png.map(x=>x>127?x-256:x));
 }
 function makePdf_(fields,terms,signature,stamp,id,lang,test){
- const L=(de,en)=>lang==='en'?en:de;
- let rows='';for(let i=0;i<fields.length;i+=2){const a=fields[i],b=fields[i+1];rows+='<tr><th>'+esc_(a[0])+'</th><td>'+esc_(a[1])+'</td>'+(b?'<th>'+esc_(b[0])+'</th><td>'+esc_(b[1])+'</td>':'<td colspan="2"></td>')+'</tr>';}
+ const L=(de,en)=>localized_(lang,de,en);
+ let rows='';for(let i=0;i<fields.length;i+=2){const a=fields[i],b=fields[i+1];rows+='<tr><th>'+esc_(a[0])+'</th><td dir="auto">'+esc_(a[1])+'</td>'+(b?'<th>'+esc_(b[0])+'</th><td dir="auto">'+esc_(b[1])+'</td>':'<td colspan="2"></td>')+'</tr>';}
  const body=terms.map((t,i)=>'<div class="clause"><h3>'+(i+1)+'. '+esc_(t[0])+'</h3><p>'+esc_(t[1])+'</p></div>').join('');
  const css='@page{size:A4;margin:11mm 12mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;color:#171717;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.30}table{border-collapse:collapse;width:100%}.header{background:#000;color:#fff;height:76px}.header td{padding:10px 12px;vertical-align:middle}.header img{display:block;width:65px;height:65px}.header .logo{width:85px;padding-right:2px}.header .title{font-size:17pt;font-weight:bold;line-height:1.14}.header .subtitle{font-size:10pt;color:#f32818;margin-top:3px;font-weight:normal}.header .firm{font-size:8pt;line-height:1.4;text-align:right;font-weight:bold;white-space:nowrap}.test{color:#b31b0c;text-align:right;font-size:8pt;font-weight:bold;margin:8px 0 6px}.data{table-layout:fixed;margin:9px 0 10px}.data th,.data td{border:1px solid #b6b6b6;padding:4px 5px;text-align:left;overflow-wrap:anywhere;vertical-align:top}.data th{background:#e8e8e8;font-size:8.1pt;font-weight:normal;width:18%}.data td{width:32%;font-size:9.2pt}.section-title{font-size:10pt;background:#dedede;border:1px solid #999;padding:5px 8px;margin:0 0 6px;font-weight:bold;letter-spacing:.3px;text-align:center}.clause{break-inside:avoid;page-break-inside:avoid}h3{font-size:10.1pt;font-weight:bold;margin:7px 0 2px}p{margin:0 0 3px;text-align:justify;hyphens:auto}.signatures{page-break-inside:avoid;break-inside:avoid;margin:10px 0 0}.signaturebox{padding:5px 12px 3px;width:50%;border:1px solid #999;vertical-align:middle}.signaturebox img{display:block;width:190px;height:57px}.timebox{padding:8px 10px;width:50%;font-size:8.5pt;line-height:1.5;border:1px solid #999;vertical-align:middle;background:#f3f3f3}.siglabel{font-size:8pt;font-weight:bold;color:#444;margin-top:3px}.footmeta{border-top:1px solid #aaa;margin-top:9px;padding-top:5px;text-align:center;font-size:7.7pt;color:#333}.footbar{height:13px;width:100%;margin-top:5px;background:#000}.footbar td{padding:0;height:13px}.red{width:8%;background:#ef240e}.black{width:3%;background:#000}';
  const header='<table class="header"><tr><td class="logo"><img alt="Elements Jiu Jitsu Logo" src="data:image/jpeg;base64,'+BRAND_LOGO_JPEG+'"></td><td class="title">'+L('TEILNAHMEERKLÄRUNG','PARTICIPATION DECLARATION')+'<div class="subtitle">'+L('BEI ELEMENTS JIU JITSU','AT ELEMENTS JIU JITSU')+'</div></td><td class="firm">Maximilian Alkofer – Elements Jiu Jitsu<br>D.-Martin-Luther-Str. 14<br>93047 Regensburg</td></tr></table>';
  const footer='<div class="footmeta">Maximilian Alkofer – Elements Jiu Jitsu &nbsp; | &nbsp; D.-Martin-Luther-Str. 14 · 93047 Regensburg</div><table class="footbar"><tr><td></td><td class="red"></td><td class="black"></td></tr></table>';
  const sign='<table class="signatures"><tr><td class="signaturebox"><img alt="'+L('Unterschrift','Signature')+'" src="data:image/png;base64,'+signature+'"><div class="siglabel">'+L('Unterschrift – Teilnehmer / ggf. gesetzliche Vertretung','Signature – participant / legal representative')+'</div></td><td class="timebox"><strong>'+L('Elektronisch erfasst am','Electronically submitted at')+'</strong><br>'+esc_(stamp)+'<br><strong>'+L('Vorgangs-ID','Submission ID')+':</strong> '+esc_(id)+'<br><strong>'+L('Textversion','Terms version')+':</strong> '+esc_(FORM_VERSION)+'</td></tr></table>';
- const html='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+header+(test?'<div class="test">'+L('TESTDOKUMENT – NICHT GÜLTIG','TEST DOCUMENT – NOT VALID')+'</div>':'')+'<table class="data">'+rows+'</table><div class="section-title">'+L('TEILNAHMEBEDINGUNGEN UND HAFTUNGSHINWEISE','PARTICIPATION TERMS AND LIABILITY NOTICES')+'</div>'+body+sign+footer+'</body></html>';
+ const html='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><style>'+css+(lang==='ar'?'body{font-family:Arial,Tahoma,sans-serif}.data th,.data td{text-align:right}.header,.footmeta,.footbar,.timebox{direction:ltr}.header .title{direction:rtl;text-align:right}.header .firm{direction:ltr}.clause p{text-align:right;hyphens:none}.signaturebox img{margin:auto}.section-title{letter-spacing:normal}.timebox{unicode-bidi:isolate}':'')+'</style></head><body>'+header+(test?'<div class="test">'+L('TESTDOKUMENT – NICHT GÜLTIG','TEST DOCUMENT – NOT VALID')+'</div>':'')+'<table class="data">'+rows+'</table><div class="section-title">'+L('TEILNAHMEBEDINGUNGEN UND HAFTUNGSHINWEISE','PARTICIPATION TERMS AND LIABILITY NOTICES')+'</div>'+body+sign+footer+'</body></html>';
  return HtmlService.createHtmlOutput(html).getAs('application/pdf');
 }
 // Elements Jiu Jitsu - Google Webhook. Default: DISABLED. No real data in test mode.
@@ -102,7 +494,7 @@ function validateStrokes_(strokes){
 function validate_(d,today){
  if(!d||typeof d!=='object'||Array.isArray(d)||Object.keys(d).some(k=>!ALLOWED_KEYS.includes(k)))fail_('invalid_fields');
  if(d.termsVersion!==FORM_VERSION)fail_('terms_version');
- if(d.lang!=='de'&&d.lang!=='en')fail_('invalid_language');
+ if(!WAIVER_LANGS.includes(d.lang))fail_('invalid_language');
  const id=str_(d.id,36);if(!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(id))fail_('invalid_id');
  if(d.accepted!==true||d.privacy!==true||d.hp!=='')fail_('confirmation_required');
  const birth=str_(d.birthDate,10),minor=minor_(birth,today);
@@ -118,7 +510,7 @@ function validate_(d,today){
  if(Object.prototype.hasOwnProperty.call(d,'houseNumber')){
   streetName=str_(d.street,129);
   houseNumber=typeof d.houseNumber==='string'?d.houseNumber.trim().normalize('NFC'):'';
-  if(!houseNumber||houseNumber.length>20||!/[0-9]/.test(houseNumber)||/[\u0000-\u001f\u007f]/u.test(houseNumber))fail_('invalid_house_number');
+  if(!houseNumber||houseNumber.length>20||!/[0-9٠-٩۰-۹]/.test(houseNumber)||/[\u0000-\u001f\u007f]/u.test(houseNumber))fail_('invalid_house_number');
   street=streetName+' '+houseNumber;
  }else{
   street=str_(d.street,150);
