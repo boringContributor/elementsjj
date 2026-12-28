@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { choices, terms } from '../data/waiver';
+import { languages } from '../data/waiver-languages';
 ---
 <BaseLayout title="Teilnahmebedingungen — Elements Jiu Jitsu" description="Teilnahmebedingungen und Haftungshinweise" noindex hideStickyCta>
   <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-    <div id="waiver" lang="de">
-      <div class="toprow"><p class="eyebrow">ELEMENTS JIU JITSU</p><div class="lang-switch" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+    <div id="waiver" lang="de" dir="ltr">
+      <div class="toprow"><p class="eyebrow">ELEMENTS JIU JITSU</p><label class="lang-switch"><span data-de="Sprache" data-en="Language">Sprache</span><select id="form-language" aria-label="Sprache / Language" dir="ltr">{languages.map(([code,label]) => <option value={code} lang={code}>{label}</option>)}</select></label></div>
       <h1 class="font-display text-4xl font-bold uppercase sm:text-5xl" data-de="Teilnahmebedingungen und Haftungshinweise" data-en="Participation terms and liability notices">Teilnahmebedingungen und Haftungshinweise</h1>
       <p class="intro" data-de="Bitte fülle das Formular vor dem Training aus." data-en="Please complete this form before training.">Bitte fülle das Formular vor dem Training aus.</p>
       <div id="preview-banner" class="demo" data-de="Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert." data-en="Preview – use test data only. No data will be transmitted or stored.">Vorschau – bitte nur Testdaten verwenden. Es werden keine Daten übertragen oder gespeichert.</div>
@@ -34,7 +35,7 @@ import { choices, terms } from '../data/waiver';
           <div class="phone"><select name="phoneCountry" aria-label="Ländervorwahl" required></select><input name="phone" type="tel" inputmode="tel" required maxlength="35" placeholder="151 12345678" aria-label="Telefonnummer" autocomplete="tel-national" aria-describedby="phone-hint"/></div>
           <p id="phone-hint" class="hint" role="status" data-de="Wähle die Ländervorwahl oder gib eine internationale Nummer ein." data-en="Select the country code or enter an international number.">Wähle die Ländervorwahl oder gib eine internationale Nummer ein.</p>
           <div class="grid2 address-grid"><label><span data-de="Straße" data-en="Street">Straße</span> *<input name="street" required maxlength="129" autocomplete="address-line1"/></label>
-           <label><span data-de="Hausnummer" data-en="House number">Hausnummer</span> *<input name="houseNumber" required maxlength="20" pattern=".*[0-9].*" autocomplete="off"/></label></div>
+           <label><span data-de="Hausnummer" data-en="House number">Hausnummer</span> *<input name="houseNumber" required maxlength="20" pattern=".*[0-9٠-٩۰-۹].*" autocomplete="off"/></label></div>
           <div class="grid2"><label><span data-de="Postleitzahl" data-en="Postal code">Postleitzahl</span> *<input name="zip" required maxlength="20" autocomplete="postal-code"/></label>
           <label><span data-de="Ort" data-en="City">Ort</span> *<input name="city" required maxlength="80" autocomplete="address-level2"/></label></div>
         </section>
@@ -93,9 +94,13 @@ import { choices, terms } from '../data/waiver';
   #waiver { color:#f6f9fb; line-height:1.55; }
   .toprow {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
   .eyebrow {color:#ff5960;font-size:.8rem;font-weight:700;letter-spacing:.15em}
-  .lang-switch {display:flex;border:1px solid #48505c;border-radius:8px;overflow:hidden}
-  .lang-switch button {padding:8px 14px;background:#141b24;cursor:pointer}
-  .lang-switch button[aria-pressed=true] {background:#fff;color:#0b1520;font-weight:700}
+  .lang-switch {display:flex;align-items:center;gap:8px;margin:0;max-width:65%;font-size:.875rem}
+  .lang-switch select {margin:0;width:auto;min-width:120px;max-width:100%;padding:8px 12px;min-height:44px}
+  #waiver[dir="rtl"] {font-family:Arial,Tahoma,sans-serif}
+  #waiver[dir="rtl"] h1 {font-family:Arial,Tahoma,sans-serif;line-height:1.35}
+  #waiver[dir="rtl"] .eyebrow,#waiver[dir="rtl"] .phone,#waiver input[type="tel"],#waiver input[type="email"],#waiver input[type="date"],#waiver #submission-id {direction:ltr;unicode-bidi:isolate}
+  #waiver[dir="rtl"] input:not([type="checkbox"]):not([type="tel"]):not([type="email"]):not([type="date"]){text-align:start}
+  @media(max-width:420px){.toprow{flex-wrap:wrap}.lang-switch{max-width:100%}}
   .intro {color:#b4bdc8;margin:16px 0 24px}
   .demo {background:#1d2330;border:1px solid #63666d;border-radius:8px;padding:12px 16px;font-size:.875rem;margin:16px 0;color:#e5e8ec}
   .panel {background:#09121c;border:1px solid #303842;box-shadow:0 6px 25px #0003;border-radius:14px;padding:clamp(16px,4vw,28px);margin:18px 0}
@@ -139,6 +144,7 @@ import { choices, terms } from '../data/waiver';
 <script>
   import { parsePhoneNumberFromString, getCountries, getCountryCallingCode } from 'libphonenumber-js/max';
   import { choices, version } from '../data/waiver';
+  import { languages, translated, type Language } from '../data/waiver-languages';
   const form = document.querySelector<HTMLFormElement>('#waiver-form')!;
   const root = document.querySelector<HTMLElement>('#waiver')!;
   const errors = document.querySelector<HTMLElement>('#errors')!;
@@ -147,7 +153,8 @@ import { choices, terms } from '../data/waiver';
   const successDialog=document.querySelector<HTMLDialogElement>('#success-dialog')!;
   const input = (name:string) => form.elements.namedItem(name) as HTMLInputElement;
   const select = (name:string) => form.elements.namedItem(name) as HTMLSelectElement;
-  let lang: 'de'|'en' = 'de';
+  let lang: Language = 'de';
+  const languageSelect=document.querySelector<HTMLSelectElement>('#form-language')!;
   // Public deployment URL only; credentials remain exclusively in the Apps Script properties.
   // The same endpoint is gated server-side; only the official website hostnames allow live submissions.
   const googleEndpoint = import.meta.env.PUBLIC_WAIVER_WEBHOOK || 'https://script.google.com/macros/s/AKfycbzp8QUnUgQREdZqNpQq3k6Xq0JsndI2Ty-imMtogU-NDysgIfwqVrF744xmthY4vmO1Gg/exec';
@@ -168,7 +175,7 @@ import { choices, terms } from '../data/waiver';
     previewBanner.hidden=mode==='live';captchaPreview.hidden=mode!=='preview';captchaContainer.hidden=mode!=='test'&&mode!=='live';
     const blocked=mode==='pending'||mode==='unavailable';
     document.querySelector<HTMLFieldSetElement>('#preview-fields')!.disabled=blocked||busy;
-    root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(button=>button.disabled=busy);
+    languageSelect.disabled=busy||uncertain;
     if(mode==='pending') previewBanner.textContent=T('Formular wird geladen. Bitte warte einen Moment.','Loading the form. Please wait a moment.');
     if(mode==='unavailable') previewBanner.textContent=T('Das Formular ist derzeit nicht verfügbar. Bitte lade die Seite erneut oder melde dich vor Ort bei unserem Team. Es wurde nichts übermittelt.','The form is currently unavailable. Please reload or ask our team at the gym. Nothing has been submitted.');
     if(mode==='test') {previewBanner.textContent=T('TESTBETRIEB – bitte ausschließlich erfundene Testdaten verwenden. Es wird keine E-Mail versendet und keine echte Anmeldung gespeichert.','TEST MODE – use synthetic test data only. No email is sent and no actual registration is stored.');}
@@ -205,7 +212,7 @@ import { choices, terms } from '../data/waiver';
     finally{clearTimeout(timeout);}
   }
 
-  const T = (de:string,en:string) => lang==='de'?de:en;
+  const T = (de:string,en:string) => translated(lang,de,en);
   const birth = input('birthDate');
   const date = new Date();
   const localISO = (d:Date) => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -247,15 +254,15 @@ import { choices, terms } from '../data/waiver';
   for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,stop as EventListener);
   document.querySelector('#clear')!.addEventListener('click',()=>{clearSignature();});
   function translate(){
-    root.lang=lang;
-    root.querySelectorAll<HTMLElement>('[data-de][data-en]').forEach(el=>{el.textContent=el.dataset[lang]!;if(el.tagName==='H3'){const pos=Array.from(root.querySelectorAll('h3')).indexOf(el);el.textContent=(pos+1)+'. '+el.textContent;}});
-    root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+    root.lang=lang;root.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+    root.querySelectorAll<HTMLElement>('[data-de][data-en]').forEach(el=>{el.textContent=T(el.dataset.de!,el.dataset.en!);if(el.tagName==='H3'){const pos=Array.from(root.querySelectorAll('h3')).indexOf(el);el.textContent=(pos+1)+'. '+el.textContent;}});
+    languageSelect.value=lang;languageSelect.setAttribute('aria-label',T('Sprache','Language'));
     country.setAttribute('aria-label',T('Ländervorwahl','Country code'));phone.setAttribute('aria-label',T('Telefonnummer','Telephone number'));canvas.setAttribute('aria-label',T('Unterschriftenfeld','Signature pad'));
     Array.from(form.elements).forEach(el=>(el as HTMLInputElement).setCustomValidity?.(''));countryOptions();validatePhone(false);signatureStatus();
-    errors.hidden=true;result.hidden=true;
-    input('accepted').checked=false;applyMode();if(mode!=='preview'&&!sent) renderCaptcha();
+    errors.hidden=true;result.hidden=true;captchaStatus.hidden=true;document.querySelector('#phone-hint')!.textContent=T('Wähle die Ländervorwahl oder gib eine internationale Nummer ein.','Select the country code or enter an international number.');if(phone.value)validatePhone(true);
+    input('accepted').checked=false;input('privacy').checked=false;input('guardianAuthority').checked=false;applyMode();if(mode!=='preview'&&!sent) renderCaptcha();
   }
-  root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.lang as 'de'|'en';if(next!==lang){lang=next;clearSignature();translate();}}));
+  languageSelect.addEventListener('change',()=>{const next=languageSelect.value as Language;if(!busy&&!uncertain&&next!==lang&&languages.some(([code])=>code===next)){lang=next;clearSignature();translate();}});
   form.addEventListener('change',e=>{const el=e.target as HTMLInputElement;el?.setCustomValidity?.('');dependent();result.hidden=true;});
   phone.addEventListener('input',()=>{phone.setCustomValidity('');phone.removeAttribute('aria-invalid');});
   phone.addEventListener('blur',()=>validatePhone(true));
@@ -303,7 +310,7 @@ import { choices, terms } from '../data/waiver';
   document.querySelector('#close-success')!.addEventListener('click',()=>successDialog.close());
   successDialog.addEventListener('close',()=>{if(sent)sentPanel.focus({preventScroll:true});});
   for(const id of ['next-waiver-page','next-waiver-dialog'])document.getElementById(id)!.addEventListener('click',nextWaiver);
-  function displayChoice(key:keyof typeof choices){return choices[key].find(c=>c[0]===select(key).value)?.[1]||'';}
+  function displayChoice(key:keyof typeof choices){return (()=>{const c=choices[key].find(c=>c[0]===select(key).value);return c?T(c[1],c[2]):'';})();}
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(busy||sent||uncertain||mode==='pending'||mode==='unavailable')return;dependent();validatePhone(true);result.hidden=true;errors.hidden=true;
     const invalid=Array.from(form.elements).find(el=> (el as HTMLInputElement).willValidate && !(el as HTMLInputElement).validity.valid) as HTMLInputElement|undefined;
@@ -341,6 +348,7 @@ import { choices, terms } from '../data/waiver';
             invalid_email:['Bitte überprüfe die E-Mail-Adresse.','Please check the email address.'],
             confirmation_required:['Bitte prüfe beide Bestätigungen. Falls sie bereits gesetzt sind, wende dich an unser Team.','Check both confirmations. If they are already selected, please ask our team.'],
             guardian_required:['Bitte ergänze die Bestätigung der gesetzlichen Vertretung.','Please add the legal representative’s confirmation.'],
+            invalid_language:['Die Sprache ist nicht verfügbar. Bitte wende dich an unser Team.','Form language is not available. Please ask our team.'],
             invalid_choice:['Bitte prüfe die Auswahlfelder für Schulort, Sportart und Herkunft/Empfehlung.','Please check the location, sport and referral selections.'],
             invalid_field:['Mindestens eine Angabe konnte nicht verarbeitet werden. Bitte prüfe insbesondere Vor-/Nachname, Adresse und gegebenenfalls die gesetzliche Vertretung.','At least one entry could not be processed. Check your name, address and legal representative if applicable.'],
             terms_version:['Das Formular ist nicht mehr aktuell. Bitte wende dich an unser Team, bevor du es neu lädst.','The form is out of date. Ask our team before reloading it.'],
@@ -358,8 +366,8 @@ import { choices, terms } from '../data/waiver';
       return;
     }
     document.querySelector('#result-data')!.textContent=[
-      'Schulort: '+displayChoice('location'),'Sportart: '+displayChoice('sport'),'Teilnehmer: '+input('firstName').value+' '+input('lastName').value,'Geburtsdatum: '+birth.value,
-      ...(isMinor()?['Vertretung: '+input('guardianFirst').value+' '+input('guardianLast').value]:[]),'E-Mail: '+input('email').value,'Telefon: '+normalizedPhone()!.number,'Straße: '+input('street').value,'Hausnummer: '+input('houseNumber').value,'Postleitzahl: '+input('zip').value,'Ort: '+input('city').value,'Herkunft: '+displayChoice('source')+(select('source').value==='other'?' – '+input('otherSource').value:''),'Geworben: '+displayChoice('referral'),...(select('referral').value==='yes'?['Werbendes Mitglied: '+input('referrerName').value]:[]),'Sprache des unterschriebenen Texts: '+lang.toUpperCase(),'Unterschrift: vorhanden'
+      T('Schulort','Location')+': '+displayChoice('location'),T('Sportart','Sport')+': '+displayChoice('sport'),T('Teilnehmer','Participant')+': '+input('firstName').value+' '+input('lastName').value,T('Geburtsdatum','Date of birth')+': '+birth.value,
+      ...(isMinor()?[T('Vertretung','Legal representative')+': '+input('guardianFirst').value+' '+input('guardianLast').value]:[]),T('E-Mail','Email')+': '+input('email').value,T('Telefon','Phone')+': '+normalizedPhone()!.number,T('Straße','Street')+': '+input('street').value,T('Hausnummer','House number')+': '+input('houseNumber').value,T('Postleitzahl','Postal code')+': '+input('zip').value,T('Ort','City')+': '+input('city').value,T('Herkunft','How you heard about us')+': '+displayChoice('source')+(select('source').value==='other'?' – '+input('otherSource').value:''),T('Geworben','Personally referred')+': '+displayChoice('referral'),...(select('referral').value==='yes'?[T('Werbendes Mitglied','Referring member')+': '+input('referrerName').value]:[]),T('Sprache des unterschriebenen Texts','Language of the signed text')+': '+lang.toUpperCase(),T('Unterschrift vorhanden','Signature captured')
     ].join('\n');
     result.hidden=false;result.focus();
   });
