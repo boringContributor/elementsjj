@@ -78,7 +78,7 @@ const FORM_VERSION='2026-12-22-draft-1', LAYOUT_VERSION='2026-12-22-contract-lay
 const SITEVERIFY='https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const DUMMY_SITE='1x00000000000000000000AA', DUMMY_SECRET='1x0000000000000000000000000000000AA';
 const REAL_HOSTS=['elementsjiujitsu.de','www.elementsjiujitsu.de'];
-const ALLOWED_KEYS=['id','termsVersion','lang','phone','strokes','token','location','sport','source','referral','firstName','lastName','birthDate','email','street','zip','city','guardianFirst','guardianLast','otherSource','referrerName','hp','accepted','privacy','guardianAuthority'];
+const ALLOWED_KEYS=['id','termsVersion','lang','phone','strokes','token','location','sport','source','referral','firstName','lastName','birthDate','email','street','houseNumber','zip','city','guardianFirst','guardianLast','otherSource','referrerName','hp','accepted','privacy','guardianAuthority'];
 const LEDGER='waiver:id:', MAX_REQUEST=90000;
 function fail_(code){const e=new Error(code);e.waiverCode=code;throw e;}
 function json_(v){return ContentService.createTextOutput(JSON.stringify(v)).setMimeType(ContentService.MimeType.JSON);}
@@ -110,11 +110,28 @@ function validate_(d,today){
  const phone=str_(d.phone,20);if(!/^\+[1-9]\d{6,14}$/.test(phone)||!WaiverPhone.isPossiblePhoneNumber(phone))fail_('invalid_phone');
  if(minor&&d.guardianAuthority!==true)fail_('guardian_required');
  const token=str_(d.token,2048);
- return {id:id.toLowerCase(),lang:d.lang,minor,birth,email,phone,token,
+ // Accept already-open legacy forms with a combined address, while requiring a
+ // separate house number on all new forms. Preserve the normalized address for PDFs and idempotency.
+ let streetName,houseNumber,street;
+ if(Object.prototype.hasOwnProperty.call(d,'houseNumber')){
+  streetName=str_(d.street,129);
+  houseNumber=typeof d.houseNumber==='string'?d.houseNumber.trim().normalize('NFC'):'';
+  if(!houseNumber||houseNumber.length>20||!/[0-9]/.test(houseNumber)||/[\u0000-\u001f\u007f]/u.test(houseNumber))fail_('invalid_house_number');
+  street=streetName+' '+houseNumber;
+ }else{
+  street=str_(d.street,150);
+  const parts=street.match(/^(.+?)\s+(\d+[\p{L}]?(?:\s*[/–-]\s*\d+[\p{L}]?)?(?:\s+[\p{L}])?)$/u);
+  if(!parts)fail_('invalid_house_number');
+  streetName=parts[1];houseNumber=parts[2];
+ }
+ const validated={id:id.toLowerCase(),lang:d.lang,minor,birth,email,phone,token,
   location:choice_(d,'location'),sport:choice_(d,'sport'),source:choice_(d,'source'),referral:choice_(d,'referral'),
-  first:str_(d.firstName,80),last:str_(d.lastName,80),street:str_(d.street,150),zip:str_(d.zip,20),city:str_(d.city,80),
+  first:str_(d.firstName,80),last:str_(d.lastName,80),street,zip:str_(d.zip,20),city:str_(d.city,80),
   guardianFirst:minor?str_(d.guardianFirst,80):'',guardianLast:minor?str_(d.guardianLast,80):'',
   other:d.source==='other'?str_(d.otherSource,150,true):'',referrer:d.referral==='yes'?str_(d.referrerName,160):'',strokes:validateStrokes_(d.strokes)};
+ // These helper fields are intentionally excluded from the existing idempotency hash.
+ Object.defineProperties(validated,{streetName:{value:streetName},houseNumber:{value:houseNumber}});
+ return validated;
 }
 // Public test deployment only accepts one adult and one minor synthetic fixture; never sends or stores.
 function synthetic_(d){
@@ -160,6 +177,22 @@ function folderCheck_(p){
  if(!f.id||f.trashed||f.mimeType!=='application/vnd.google-apps.folder'||!Array.isArray(f.permissions)||f.permissions.some(a=>a.type!=='user'||!allowed.includes(a.emailAddress)))fail_('archive_config');
  return f.id;
 }
+function mailContent_(d,stamp){
+ const rows=[
+  ['Vorname',d.first],['Nachname',d.last],['Geburtsdatum',d.birth.split('-').reverse().join('.')],
+  ['E-Mail',d.email],['Telefonnummer',d.phone],['Straße',d.streetName],['Hausnummer',d.houseNumber],
+  ['Postleitzahl',d.zip],['Ort',d.city],['Schulort',d.location[1]],['Sportart',d.sport[1]],
+  ['Herkunft',d.source[1]+(d.other?' – '+d.other:'')],['Persönlich geworben',d.referral[1]],
+  ...(d.referrer?[['Werbendes Mitglied',d.referrer]]:[]),
+  ...(d.minor?[['Vorname der gesetzlichen Vertretung',d.guardianFirst],['Nachname der gesetzlichen Vertretung',d.guardianLast],['Vertretungsberechtigung','Bestätigt']]:[]),
+  ['Sprache',d.lang.toUpperCase()],['Teilnahmebedingungen','Bestätigt'],['Datenschutzhinweise','Zur Kenntnis genommen'],
+  ['Zeitpunkt',stamp],['Vorgang',d.id]
+ ];
+ const note='Die unterschriebene PDF befindet sich im Anhang. Eine Empfehlung ist zunächst eine Angabe des Teilnehmers, kein bestätigter Prämienanspruch.';
+ const body='Neue Teilnahmeerklärung\n\n'+rows.map(r=>r[0]+'\n'+r[1]).join('\n\n')+'\n\n'+note;
+ const htmlBody='<div style="font-family:Arial,sans-serif;color:#14202b;font-size:18px;line-height:1.45;max-width:640px"><h1 style="font-size:23px;margin:0 0 20px">Neue Teilnahmeerklärung</h1>'+rows.map(r=>'<div style="margin:0 0 14px"><div style="font-size:14px;font-weight:bold;color:#4b5563">'+esc_(r[0])+'</div><div style="font-size:18px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap">'+esc_(r[1])+'</div></div>').join('')+'<p style="font-size:15px;margin-top:24px;color:#4b5563">'+esc_(note)+'</p></div>';
+ return {body,htmlBody};
+}
 function archiveAndMail_(p,d,hash){
  const folderId=folderCheck_(p);
  if(MailApp.getRemainingDailyQuota()<1)fail_('quota');
@@ -170,7 +203,7 @@ function archiveAndMail_(p,d,hash){
  let file;
  try{file=Drive.Files.create({name:pdf.getName(),mimeType:'application/pdf',parents:[folderId],description:'Teilnahmeerklärung | '+stamp+' | '+FORM_VERSION+' | Vorgang: '+d.id},pdf,{fields:'id,parents,size'});if(!file.id||!file.parents.includes(folderId)||Number(file.size)!==pdf.getBytes().length)throw Error('archive');}catch(e){state_(p,d.id,hash,'archive_uncertain');return {ok:false,code:'archive_uncertain',id:d.id};}
  state_(p,d.id,hash,'sending',file.id);
- try{MailApp.sendEmail({to:p.getProperty('WAIVER_RECIPIENT'),subject:'Elements – Teilnahmeerklärung – '+d.location[1],body:'Neue Teilnahmeerklärung\n\n'+fields.map(r=>r[0]+': '+r[1]).join('\n')+'\n\nZeitpunkt: '+stamp+'\nVorgang: '+d.id+'\nDie unterschriebene PDF befindet sich im Anhang. Eine Empfehlung ist zunächst eine Angabe des Teilnehmers, kein bestätigter Prämienanspruch.',attachments:[pdf],name:'Elements Jiu Jitsu – Teilnahmeformular'});}catch(e){state_(p,d.id,hash,'mail_uncertain',file.id);return {ok:false,code:'mail_uncertain',id:d.id};}
+ try{const mail=mailContent_(d,stamp);MailApp.sendEmail({to:p.getProperty('WAIVER_RECIPIENT'),subject:'Elements – Teilnahmeerklärung – '+d.location[1],body:mail.body,htmlBody:mail.htmlBody,attachments:[pdf],name:'Elements Jiu Jitsu – Teilnahmeformular'});}catch(e){state_(p,d.id,hash,'mail_uncertain',file.id);return {ok:false,code:'mail_uncertain',id:d.id};}
  state_(p,d.id,hash,'sent',file.id);return {ok:true,id:d.id};
 }
 function doPost(e){
