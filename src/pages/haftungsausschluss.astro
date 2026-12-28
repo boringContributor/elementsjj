@@ -191,9 +191,13 @@ import { choices, terms } from '../data/waiver';
   }
   const normalizedPhone = () => parsePhoneNumberFromString(phone.value.replace(/^00/,'+'),country.value as any);
   function validatePhone(show:boolean) {
-    const number=normalizedPhone();const valid=!!number?.isValid();
+    const number=normalizedPhone();const valid=!!number?.isPossible() && /^\+[1-9]\d{6,14}$/.test(number.number);
     phone.setCustomValidity(!phone.value||valid?'':T('Bitte prüfe die Telefonnummer und Ländervorwahl.','Please check the telephone number and country code.'));
-    if(show && phone.value) {phone.setAttribute('aria-invalid',String(!valid));document.querySelector('#phone-hint')!.textContent=valid ? T('Plausible Telefonnummer: ','Plausible telephone number: ')+number!.formatInternational() : phone.validationMessage;}
+    if(show && phone.value) {
+      phone.setAttribute('aria-invalid',String(!valid));
+      const unusual=valid && (!number!.isValid() || (number!.country==='DE' && /^171/.test(number!.nationalNumber) && number!.nationalNumber.length!==10));
+      document.querySelector('#phone-hint')!.textContent=valid ? (unusual ? T('Ungewöhnliche Telefonnummer. Bitte prüfe sie nochmals: ','Unusual telephone number. Please double-check it: ') : T('Plausible Telefonnummer: ','Plausible telephone number: '))+number!.formatInternational() : phone.validationMessage;
+    }
     return valid;
   }
   const canvas=document.querySelector<HTMLCanvasElement>('#signature')!;
