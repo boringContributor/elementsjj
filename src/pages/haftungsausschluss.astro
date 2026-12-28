@@ -33,7 +33,8 @@ import { choices, terms } from '../data/waiver';
           <label><span data-de="Telefonnummer" data-en="Telephone number">Telefonnummer</span> *</label>
           <div class="phone"><select name="phoneCountry" aria-label="Ländervorwahl" required></select><input name="phone" type="tel" inputmode="tel" required maxlength="35" placeholder="151 12345678" aria-label="Telefonnummer" autocomplete="tel-national" aria-describedby="phone-hint"/></div>
           <p id="phone-hint" class="hint" role="status" data-de="Wähle die Ländervorwahl oder gib eine internationale Nummer ein." data-en="Select the country code or enter an international number.">Wähle die Ländervorwahl oder gib eine internationale Nummer ein.</p>
-          <label><span data-de="Straße und Hausnummer" data-en="Street and house number">Straße und Hausnummer</span> *<input name="street" required maxlength="150" autocomplete="street-address"/></label>
+          <div class="grid2 address-grid"><label><span data-de="Straße" data-en="Street">Straße</span> *<input name="street" required maxlength="129" autocomplete="address-line1"/></label>
+           <label><span data-de="Hausnummer" data-en="House number">Hausnummer</span> *<input name="houseNumber" required maxlength="20" pattern=".*[0-9].*" autocomplete="off"/></label></div>
           <div class="grid2"><label><span data-de="Postleitzahl" data-en="Postal code">Postleitzahl</span> *<input name="zip" required maxlength="20" autocomplete="postal-code"/></label>
           <label><span data-de="Ort" data-en="City">Ort</span> *<input name="city" required maxlength="80" autocomplete="address-level2"/></label></div>
         </section>
@@ -63,10 +64,26 @@ import { choices, terms } from '../data/waiver';
         <div id="errors" role="alert" tabindex="-1" hidden></div>
         <button id="submit-waiver" class="submit" type="submit" data-de="Testformular prüfen" data-en="Check test form">Testformular prüfen</button>
         <p class="hint" data-de="* Pflichtfelder" data-en="* Required fields">* Pflichtfelder</p>
-        <section class="panel" id="sent-result" hidden tabindex="-1" role="status"><h2 data-de="Vielen Dank!" data-en="Thank you!">Vielen Dank!</h2><p data-de="Deine Teilnahmeerklärung wurde erfolgreich übermittelt. Bitte melde dich vor dem Training bei unserem Team." data-en="Your participation declaration has been submitted. Please check in with our team before training.">Deine Teilnahmeerklärung wurde erfolgreich übermittelt. Bitte melde dich vor dem Training bei unserem Team.</p><p id="submission-id"></p></section>
+
         <section class="panel" id="test-result" hidden tabindex="-1"><h2 data-de="Test erfolgreich" data-en="Test successful">Test erfolgreich</h2><p data-de="So werden die Angaben für die interne E-Mail zusammengefasst. Es wurde nichts versendet." data-en="This is how the data will be summarised for the internal email. Nothing was sent.">So werden die Angaben für die interne E-Mail zusammengefasst. Es wurde nichts versendet.</p><pre id="result-data"></pre></section>
       </fieldset>
       </form>
+      <section class="panel sent-confirmation" id="sent-result" hidden tabindex="-1">
+        <div class="success-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M12 25l8 8 17-18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2 id="sent-title" data-de="Erfolgreich übermittelt!" data-en="Successfully submitted!">Erfolgreich übermittelt!</h2>
+        <p id="sent-copy" data-de="Vielen Dank! Deine Teilnahmeerklärung ist eingegangen. Bitte melde dich vor dem Training bei unserem Team." data-en="Thank you! Your participation declaration has been received. Please check in with our team before training.">Vielen Dank! Deine Teilnahmeerklärung ist eingegangen. Bitte melde dich vor dem Training bei unserem Team.</p>
+        <p id="submission-id" class="hint"></p>
+        <button type="button" class="submit next-waiver" id="next-waiver-page" data-de="Nächste Teilnahmeerklärung" data-en="Next participation declaration">Nächste Teilnahmeerklärung</button>
+      </section>
+      <dialog id="success-dialog" class="success-dialog" aria-labelledby="success-title" aria-describedby="success-copy">
+        <div class="success-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M12 25l8 8 17-18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2 id="success-title" data-de="Erfolgreich übermittelt!" data-en="Successfully submitted!">Erfolgreich übermittelt!</h2>
+        <p id="success-copy" data-de="Deine Teilnahmeerklärung ist eingegangen. Vielen Dank!" data-en="Your participation declaration has been received. Thank you!">Deine Teilnahmeerklärung ist eingegangen. Vielen Dank!</p>
+        <div class="success-actions">
+          <button type="button" class="submit next-waiver" id="next-waiver-dialog" data-de="Nächste Teilnahmeerklärung" data-en="Next participation declaration">Nächste Teilnahmeerklärung</button>
+          <button type="button" class="secondary close-success" id="close-success" autofocus data-de="Schließen" data-en="Close">Schließen</button>
+        </div>
+      </dialog>
     </div>
   </section>
 </BaseLayout>
@@ -103,6 +120,18 @@ import { choices, terms } from '../data/waiver';
   .submit {background:#bd001b;border-radius:8px;color:#fff;font-weight:700;padding:15px;width:100%;cursor:pointer}
   #errors {background:#372020;border:1px solid #ff7777;padding:15px;border-radius:7px;margin-bottom:12px}
   #result-data {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.6;margin-top:12px}
+  .address-grid {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .success-dialog {box-sizing:border-box;width:min(92vw,460px);max-height:90dvh;overflow:auto;position:fixed;inset:0;margin:auto;padding:clamp(22px,6vw,36px);background:#09121c;color:#f6f9fb;border:1px solid #465563;border-radius:20px;box-shadow:0 24px 80px #000b;text-align:center}
+  .success-dialog::backdrop {background:rgba(0,0,0,.78)}
+  .success-icon {display:grid;place-items:center;width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#143d27;color:#72e6a1;border:2px solid #3fbf74}
+  .success-icon svg {width:48px;height:48px}
+  .sent-confirmation,.success-dialog {text-align:center}
+  .sent-confirmation h2,.success-dialog h2 {display:block;font-size:clamp(1.3rem,4vw,1.65rem);margin-bottom:10px}
+  .success-dialog p,.sent-confirmation p {color:#dae3ec;margin:0 0 16px}
+  .success-actions {display:grid;gap:12px;margin-top:24px}
+  .next-waiver,.close-success {min-height:50px;width:100%;font-size:1rem}
+  .sent-confirmation .next-waiver {margin-top:8px;max-width:380px}
+  .close-success:focus-visible,.next-waiver:focus-visible {outline:3px solid #fff;outline-offset:3px}
   [hidden] {display:none!important}
   @media(max-width:520px){.grid2 {grid-template-columns:1fr} #waiver h1 {font-size:clamp(1.45rem,6.8vw,2.1rem);overflow-wrap:anywhere;line-height:1.13}}
 </style>
@@ -113,6 +142,8 @@ import { choices, terms } from '../data/waiver';
   const root = document.querySelector<HTMLElement>('#waiver')!;
   const errors = document.querySelector<HTMLElement>('#errors')!;
   const result = document.querySelector<HTMLElement>('#test-result')!;
+  const sentPanel=document.querySelector<HTMLElement>('#sent-result')!;
+  const successDialog=document.querySelector<HTMLDialogElement>('#success-dialog')!;
   const input = (name:string) => form.elements.namedItem(name) as HTMLInputElement;
   const select = (name:string) => form.elements.namedItem(name) as HTMLSelectElement;
   let lang: 'de'|'en' = 'de';
@@ -219,20 +250,45 @@ import { choices, terms } from '../data/waiver';
     country.setAttribute('aria-label',T('Ländervorwahl','Country code'));phone.setAttribute('aria-label',T('Telefonnummer','Telephone number'));canvas.setAttribute('aria-label',T('Unterschriftenfeld','Signature pad'));
     Array.from(form.elements).forEach(el=>(el as HTMLInputElement).setCustomValidity?.(''));countryOptions();validatePhone(false);signatureStatus();
     errors.hidden=true;result.hidden=true;
-    input('accepted').checked=false;applyMode();if(mode!=='preview') renderCaptcha();
+    input('accepted').checked=false;applyMode();if(mode!=='preview'&&!sent) renderCaptcha();
   }
   root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.lang as 'de'|'en';if(next!==lang){lang=next;clearSignature();translate();}}));
   form.addEventListener('change',e=>{const el=e.target as HTMLInputElement;el?.setCustomValidity?.('');dependent();result.hidden=true;});
   phone.addEventListener('input',()=>{phone.setCustomValidity('');phone.removeAttribute('aria-invalid');});
   phone.addEventListener('blur',()=>validatePhone(true));
   country.addEventListener('change',()=>validatePhone(true));
+  function showSuccess(){
+    if(mode==='test'){
+      for(const id of ['sent-title','success-title']){const el=document.getElementById(id)!;el.dataset.de='Test erfolgreich';el.dataset.en='Test successful';el.textContent=T(el.dataset.de,el.dataset.en);}
+      for(const id of ['sent-copy','success-copy']){const el=document.getElementById(id)!;el.dataset.de='Keine E-Mail versendet und keine Anmeldung gespeichert.';el.dataset.en='No email sent and no registration stored.';el.textContent=T(el.dataset.de,el.dataset.en);}
+    }
+    document.querySelector('#submission-id')!.textContent='ID: '+submissionId;
+    form.reset();clearSignature();dependent();country.value='DE';phone.removeAttribute('aria-invalid');phone.setCustomValidity('');
+    form.hidden=true;sentPanel.hidden=false;sentPanel.focus();sentPanel.scrollIntoView({block:'center'});
+    if(typeof successDialog.showModal==='function'&&!successDialog.open){successDialog.showModal();}
+  }
+  function nextWaiver(){
+    if(!sent||busy)return;
+    if(successDialog.open)successDialog.close();
+    sent=false;uncertain=false;submissionId='';captchaToken='';
+    form.reset();clearSignature();dependent();country.value='DE';
+    Array.from(form.elements).forEach(el=>{(el as HTMLInputElement).setCustomValidity?.('');el.removeAttribute('aria-invalid');});
+    document.querySelector('#phone-hint')!.textContent=T('Wähle die Ländervorwahl oder gib eine internationale Nummer ein.','Select the country code or enter an international number.');
+    document.querySelector('#submission-id')!.textContent='';
+    result.hidden=true;errors.hidden=true;captchaStatus.hidden=true;sentPanel.hidden=true;form.hidden=false;
+    applyMode();renderCaptcha();
+    select('location').focus({preventScroll:true});root.scrollIntoView({block:'start'});
+  }
+  document.querySelector('#close-success')!.addEventListener('click',()=>successDialog.close());
+  successDialog.addEventListener('close',()=>{if(sent)sentPanel.focus({preventScroll:true});});
+  for(const id of ['next-waiver-page','next-waiver-dialog'])document.getElementById(id)!.addEventListener('click',nextWaiver);
   function displayChoice(key:keyof typeof choices){return choices[key].find(c=>c[0]===select(key).value)?.[1]||'';}
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(busy||sent||uncertain||mode==='pending'||mode==='unavailable')return;dependent();validatePhone(true);result.hidden=true;errors.hidden=true;
     const invalid=Array.from(form.elements).find(el=> (el as HTMLInputElement).willValidate && !(el as HTMLInputElement).validity.valid) as HTMLInputElement|undefined;
     if(invalid){errors.textContent=T('Bitte prüfe alle markierten Pflichtfelder.','Please check the highlighted required fields.');errors.hidden=false;invalid.setAttribute('aria-invalid','true');
       if(invalid!==phone) {
-        const message=invalid.validity.valueMissing?T('Bitte fülle dieses Feld aus.','Please complete this field.'):invalid.validity.typeMismatch?T('Bitte gib eine gültige E-Mail-Adresse ein.','Please enter a valid email address.'):T('Bitte überprüfe deine Eingabe.','Please check your entry.');
+        const message=invalid.validity.valueMissing?T('Bitte fülle dieses Feld aus.','Please complete this field.'):invalid.validity.typeMismatch?T('Bitte gib eine gültige E-Mail-Adresse ein.','Please enter a valid email address.'):invalid.name==='houseNumber'?T('Bitte gib eine gültige Hausnummer ein.','Please enter a valid house number.'):T('Bitte überprüfe deine Eingabe.','Please check your entry.');
         invalid.setCustomValidity(message);
       }
       invalid.focus();invalid.reportValidity();return;}
@@ -243,17 +299,13 @@ import { choices, terms } from '../data/waiver';
       busy=true;applyMode();const originalToken=captchaToken;
       const payload:Record<string,unknown>={id:submissionId,termsVersion:version,lang,phone:normalizedPhone()!.number,strokes,token:originalToken};
       for(const field of ['location','sport','source','referral'])payload[field]=select(field).value;
-      for(const field of ['firstName','lastName','birthDate','email','street','zip','city','guardianFirst','guardianLast','otherSource','referrerName','hp'])payload[field]=input(field).value;
+      for(const field of ['firstName','lastName','birthDate','email','street','houseNumber','zip','city','guardianFirst','guardianLast','otherSource','referrerName','hp'])payload[field]=input(field).value;
       for(const field of ['accepted','privacy','guardianAuthority'])payload[field]=input(field).checked;
       try{
         const res=await fetch(googleEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},cache:'no-store',credentials:'omit',redirect:'follow',body:JSON.stringify(payload)});
         const answer=await res.json();
         if(res.ok&&answer.ok===true&&answer.id===submissionId&&(mode==='live'?answer.test!==true:answer.test===true)){
-          sent=true;const panel=document.querySelector<HTMLElement>('#sent-result')!;
-          if(mode==='test'){panel.querySelector('h2')!.textContent=T('Test erfolgreich','Test successful');panel.querySelector('p')!.textContent=T('Keine E-Mail versendet und keine Anmeldung gespeichert.','No email sent and no registration stored.');}
-          document.querySelector('#submission-id')!.textContent='ID: '+submissionId;panel.hidden=false;panel.focus();
-          // Blank personal inputs and signature from the now-finished page.
-          form.reset();clearSignature();dependent();
+          sent=true;showSuccess();
         }else if(['mail_uncertain','archive_uncertain','in_progress'].includes(answer.code)){
           uncertain=true;errors.textContent=T('Der Versandstatus ist unklar. Bitte zeige unserem Team diese Vorgangs-ID, statt erneut abzusenden: ','Delivery status is uncertain. Please show our team this ID instead of resubmitting: ')+submissionId;errors.hidden=false;errors.focus();
         }else{
@@ -262,7 +314,8 @@ import { choices, terms } from '../data/waiver';
             captcha_invalid:['Die Sicherheitsprüfung wurde vom Server nicht akzeptiert. Bitte warte auf den neuen grünen Haken und tippe erneut auf Absenden. Deine Eingaben bleiben erhalten.','The server rejected the security check. Wait for the new green check mark and submit again. Your entries are retained.'],
             captcha_unavailable:['Die Sicherheitsprüfung ist vorübergehend nicht erreichbar. Bitte versuche es gleich erneut.','The security check is temporarily unavailable. Please try again shortly.'],
             invalid_signature:['Die Unterschrift konnte nicht verarbeitet werden. Bitte lösche nur die Unterschrift und unterschreibe erneut.','The signature could not be processed. Please clear only the signature and sign again.'],
-            invalid_phone:['Die Telefonnummer konnte nicht bestätigt werden. Bitte prüfe die Telefonnummer und Ländervorwahl.','The telephone number could not be validated. Check the phone number and country code.'],
+            invalid_house_number:['Bitte gib die Hausnummer separat ein.','Please enter the house number separately.'],
+             invalid_phone:['Die Telefonnummer konnte nicht bestätigt werden. Bitte prüfe die Telefonnummer und Ländervorwahl.','The telephone number could not be validated. Check the phone number and country code.'],
             invalid_birthdate:['Bitte überprüfe das Geburtsdatum.','Please check the date of birth.'],
             invalid_email:['Bitte überprüfe die E-Mail-Adresse.','Please check the email address.'],
             confirmation_required:['Bitte prüfe beide Bestätigungen. Falls sie bereits gesetzt sind, wende dich an unser Team.','Check both confirmations. If they are already selected, please ask our team.'],
@@ -284,7 +337,7 @@ import { choices, terms } from '../data/waiver';
     }
     document.querySelector('#result-data')!.textContent=[
       'Schulort: '+displayChoice('location'),'Sportart: '+displayChoice('sport'),'Teilnehmer: '+input('firstName').value+' '+input('lastName').value,'Geburtsdatum: '+birth.value,
-      ...(isMinor()?['Vertretung: '+input('guardianFirst').value+' '+input('guardianLast').value]:[]),'E-Mail: '+input('email').value,'Telefon: '+normalizedPhone()!.number,'Adresse: '+input('street').value+', '+input('zip').value+' '+input('city').value,'Herkunft: '+displayChoice('source')+(select('source').value==='other'?' – '+input('otherSource').value:''),'Geworben: '+displayChoice('referral'),...(select('referral').value==='yes'?['Werbendes Mitglied: '+input('referrerName').value]:[]),'Sprache des unterschriebenen Texts: '+lang.toUpperCase(),'Unterschrift: vorhanden'
+      ...(isMinor()?['Vertretung: '+input('guardianFirst').value+' '+input('guardianLast').value]:[]),'E-Mail: '+input('email').value,'Telefon: '+normalizedPhone()!.number,'Straße: '+input('street').value,'Hausnummer: '+input('houseNumber').value,'Postleitzahl: '+input('zip').value,'Ort: '+input('city').value,'Herkunft: '+displayChoice('source')+(select('source').value==='other'?' – '+input('otherSource').value:''),'Geworben: '+displayChoice('referral'),...(select('referral').value==='yes'?['Werbendes Mitglied: '+input('referrerName').value]:[]),'Sprache des unterschriebenen Texts: '+lang.toUpperCase(),'Unterschrift: vorhanden'
     ].join('\n');
     result.hidden=false;result.focus();
   });
